@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
+const repo = "my-portfolio";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  basePath: `/${repo}`,
+  assetPrefix: `/${repo}/`,
+  pageExtensions: ["js", "jsx", "ts", "tsx"],
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;

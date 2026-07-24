@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luwi-ji.github.io/my-portfolio/sitemap.xml
