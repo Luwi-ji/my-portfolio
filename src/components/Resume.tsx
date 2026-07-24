@@ -60,7 +60,7 @@ export default function Resume() {
               </p>
             </div>
             <a
-              href="/Rubino_Resume.pdf"
+              href="/my-portfolio/Rubino_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded bg-accent px-5 py-2.5 text-sm font-semibold text-surface-base transition-all hover:bg-accent-dim hover:-translate-y-0.5 shadow-lg shadow-accent-glow shrink-0"

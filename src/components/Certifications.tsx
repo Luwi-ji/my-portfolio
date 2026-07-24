@@ -13,28 +13,28 @@ const certs: Certification[] = [
     issuer: "Cisco",
     date: "2025",
     link: "https://www.credly.com/badges/1231bd57-d422-4a50-a64b-2e7c5f1208f6/public_url",
-    badgeImage: "/images/intro-to-cyber.png",
+    badgeImage: "/my-portfolio/images/intro-to-cyber.png",
   },
   {
     title: "Ethical Hacker",
     issuer: "Cisco",
     date: "2025",
     link: "https://www.credly.com/badges/7fb2f5e9-ecac-4f9d-8344-c3d54ac2b3b5/public_url",
-    badgeImage: "/images/ethical-hacker.png",
+    badgeImage: "/my-portfolio/images/ethical-hacker.png",
   },
   {
     title: "Cyber Threat Management",
     issuer: "Cisco",
     date: "2025",
     link: "https://www.credly.com/badges/79d7fff3-830a-4bb6-b122-9c6f0327f31a/public_url",
-    badgeImage: "/images/cyber-threat-management.png",
+    badgeImage: "/my-portfolio/images/cyber-threat-management.png",
   },
   {
     title: "Introduction to Modern AI",
     issuer: "Cisco",
     date: "2025",
     link: "https://www.credly.com/badges/5fb0a8aa-c6a5-49ab-b6a4-34e41e30883c/public_url",
-    badgeImage: "/images/intro-to-modern-ai.png",
+    badgeImage: "/my-portfolio/images/intro-to-modern-ai.png",
   },
 ];
 
