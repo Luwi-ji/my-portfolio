@@ -4,7 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navItems, profile } from "@/content/site";
-import { Close, Download, Menu } from "@/components/ui/Icons";
+import { ArrowRight, Close, Menu } from "@/components/ui/Icons";
+
+/** Pages outside the home page that belong to a nav item. */
+const routeOwners: Record<string, string> = { projects: "/projects", writing: "/writing", resume: "/resume" };
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -22,16 +25,17 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!onHome) return;
-    const sections = navItems
-      .map((n) => document.getElementById(n.id))
-      .filter((el): el is HTMLElement => el !== null);
+    const ids = [...navItems.filter((n) => n.kind === "section").map((n) => n.id), "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    sections.forEach((s) => observer.observe(s));
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
     return () => observer.disconnect();
   }, [onHome]);
 
@@ -47,11 +51,9 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const hrefFor = (id: string) => (id === "home" ? "/" : `/#${id}`);
   const isActive = (id: string) =>
-    onHome
-      ? active === id
-      : (id === "projects" && pathname.startsWith("/projects")) || (id === "writing" && pathname.startsWith("/writing"));
+    onHome ? active === id : routeOwners[id] !== undefined && pathname.startsWith(routeOwners[id]);
+  const contactActive = onHome && active === "contact";
 
   return (
     <header
@@ -75,8 +77,8 @@ export default function Navbar() {
           {navItems.map((item) => (
             <li key={item.id}>
               <Link
-                href={hrefFor(item.id)}
-                aria-current={isActive(item.id) ? "true" : undefined}
+                href={item.href}
+                aria-current={isActive(item.id) ? (item.kind === "route" ? "page" : "true") : undefined}
                 className={`rounded-md px-3 py-2 text-sm transition-colors ${
                   isActive(item.id) ? "text-fg" : "text-fg-muted hover:text-fg"
                 }`}
@@ -88,14 +90,15 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a
-            href={profile.resume}
-            download
-            className="inline-flex items-center gap-2 rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+          <Link
+            href="/#contact"
+            onClick={() => setOpen(false)}
+            aria-current={contactActive ? "true" : undefined}
+            className="group inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-1.5 text-sm font-medium text-bg transition-colors hover:bg-accent-strong"
           >
-            <Download size={14} />
-            Resume
-          </a>
+            Contact
+            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -118,10 +121,10 @@ export default function Navbar() {
           {navItems.map((item) => (
             <li key={item.id}>
               <Link
-                href={hrefFor(item.id)}
+                href={item.href}
                 onClick={() => setOpen(false)}
-                aria-current={isActive(item.id) ? "true" : undefined}
-                className={`flex items-center justify-between border-b border-line py-3 text-base last:border-0 ${
+                aria-current={isActive(item.id) ? (item.kind === "route" ? "page" : "true") : undefined}
+                className={`flex items-center justify-between border-b border-line py-3 text-base ${
                   isActive(item.id) ? "text-fg" : "text-fg-secondary"
                 }`}
               >

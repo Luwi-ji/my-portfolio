@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { links, profile } from "@/content/site";
-import { ArrowUpRight, Download, GitHub, LinkedIn, Mail } from "@/components/ui/Icons";
+import { ArrowRight, ArrowUpRight, File, GitHub, LinkedIn, Mail } from "@/components/ui/Icons";
 import { Section, SectionHeader } from "@/components/ui/primitives";
 import ContactForm from "./ContactForm";
 
@@ -38,11 +39,12 @@ export default function Contact() {
               </li>
             ))}
             <li>
-              <a href={profile.resume} download className="group flex items-center gap-4 py-4">
-                <Download size={18} className="text-fg-muted transition-colors group-hover:text-accent" />
+              <Link href="/resume" className="group flex items-center gap-4 py-4">
+                <File size={18} className="text-fg-muted transition-colors group-hover:text-accent" />
                 <span className="w-20 font-mono text-xs uppercase tracking-wider text-fg-muted">Resume</span>
-                <span className="flex-1 text-fg group-hover:text-accent">Download PDF</span>
-              </a>
+                <span className="flex-1 text-fg group-hover:text-accent">View resume</span>
+                <ArrowRight size={16} className="text-fg-muted" />
+              </Link>
             </li>
           </ul>
           <p className="mt-6 text-sm text-fg-muted">Based in {profile.location} (UTC+8).</p>

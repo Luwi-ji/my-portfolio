@@ -1,5 +1,5 @@
 import { links, profile } from "@/content/site";
-import { ArrowRight, Download, GitHub, LinkedIn, MapPin } from "@/components/ui/Icons";
+import { ArrowRight, File, GitHub, LinkedIn, MapPin } from "@/components/ui/Icons";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 
 const session: { cmd: string; out: string[] }[] = [
@@ -11,7 +11,6 @@ const session: { cmd: string; out: string[] }[] = [
 export default function Hero() {
   return (
     <section id="home" aria-labelledby="home-title" className="relative overflow-hidden">
-      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <Container className="relative grid gap-14 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-28">
         <div className="animate-fade-up">
           <p className="flex items-center gap-2 text-sm text-fg-muted">
@@ -29,9 +28,9 @@ export default function Hero() {
               View projects
               <ArrowRight size={16} />
             </ButtonLink>
-            <ButtonLink href={profile.resume} download>
-              <Download size={16} />
-              Download resume
+            <ButtonLink href="/resume">
+              <File size={16} />
+              View resume
             </ButtonLink>
             <div className="ml-1 flex items-center gap-1">
               <a

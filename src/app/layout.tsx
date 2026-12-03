@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import BackToTop from "@/components/site/BackToTop";
+import BackgroundNetwork from "@/components/site/BackgroundNetwork";
 import { links, profile, SITE_URL } from "@/content/site";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
+        <BackgroundNetwork />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}

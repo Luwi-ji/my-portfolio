@@ -26,12 +26,16 @@ export const links = {
 /** Formspree endpoint carried over from the previous contact form. */
 export const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/xdaqwqvg";
 
+/**
+ * `section` items scroll to an id on the home page; `route` items are pages.
+ * Contact is not listed: it is the call-to-action button in the navbar.
+ */
 export const navItems = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "writing", label: "Writing" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", href: "/", kind: "section" },
+  { id: "about", label: "About", href: "/#about", kind: "section" },
+  { id: "projects", label: "Projects", href: "/#projects", kind: "section" },
+  { id: "experience", label: "Experience", href: "/#experience", kind: "section" },
+  { id: "skills", label: "Skills", href: "/#skills", kind: "section" },
+  { id: "writing", label: "Writing", href: "/#writing", kind: "section" },
+  { id: "resume", label: "Resume", href: "/resume", kind: "route" },
 ] as const;

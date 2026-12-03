@@ -51,6 +51,20 @@ export const Download = (p: IconProps) => (
   </svg>
 );
 
+export const File = (p: IconProps) => (
+  <svg {...stroke(p)}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5M9 13h6M9 17h6" />
+  </svg>
+);
+
+export const Printer = (p: IconProps) => (
+  <svg {...stroke(p)}>
+    <path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
+    <rect x="7" y="14" width="10" height="7" rx="1" />
+  </svg>
+);
+
 export const Mail = (p: IconProps) => (
   <svg {...stroke(p)}>
     <rect x="3" y="5" width="18" height="14" rx="2" />

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { links, profile } from "@/content/site";
 import { Container } from "@/components/ui/primitives";
 
@@ -34,9 +35,9 @@ export default function Footer() {
             </a>
           </li>
           <li>
-            <a className="hover:text-fg" href={profile.resume} download>
+            <Link className="hover:text-fg" href="/resume">
               Resume
-            </a>
+            </Link>
           </li>
         </ul>
       </Container>
