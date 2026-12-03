@@ -1,86 +1,81 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import BackToTop from "@/components/BackToTop";
-import BackgroundNetwork from "@/components/BackgroundNetwork";
+import type { Metadata, Viewport } from "next";
+import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import Navbar from "@/components/site/Navbar";
+import Footer from "@/components/site/Footer";
+import BackToTop from "@/components/site/BackToTop";
+import { links, profile, SITE_URL } from "@/content/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], display: "swap" });
+const serif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const BASE_URL = "https://luwi-ji.github.io/my-portfolio";
+const title = `${profile.name} — ${profile.title}`;
 
 export const metadata: Metadata = {
-  title: "Luwiji — Aspiring Security Analyst",
-  description:
-    "Portfolio of Luwiji (Lowel-Jay Rubino), a senior CS student and aspiring security analyst. Featuring certifications, TryHackMe write-ups, and cybersecurity projects.",
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s · ${profile.name}` },
+  description: profile.description,
+  applicationName: "Luwiji",
+  authors: [{ name: profile.name, url: SITE_URL }],
+  keywords: [
+    "Lowel-Jay Rubino",
+    "Luwiji",
+    "software engineer",
+    "full-stack developer",
+    "product builder",
+    "Next.js",
+    "AI engineering",
+    "cybersecurity",
+    "Philippines",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Luwiji — Aspiring Security Analyst",
-    description:
-      "Portfolio of Luwiji (Lowel-Jay Rubino), a senior CS student and aspiring security analyst. Featuring certifications, TryHackMe write-ups, and cybersecurity projects.",
-    url: BASE_URL,
     type: "website",
     locale: "en_US",
-    siteName: "Luwiji Portfolio",
+    url: SITE_URL,
+    siteName: "Lowel-Jay Rubino",
+    title,
+    description: profile.description,
   },
+  twitter: { card: "summary_large_image", title, description: profile.description },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b0c0e",
+  colorScheme: "dark",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: "Lowel-Jay Rubino",
-      alternateName: "Luwiji",
-      url: BASE_URL,
-      jobTitle: "Aspiring Security Analyst",
-      alumniOf: "TUP-Manila",
-      knowsAbout: ["Cybersecurity", "Network Security", "Threat Detection"],
-    },
-    {
-      "@type": "WebSite",
-      name: "Luwiji Portfolio",
-      url: BASE_URL,
-      description:
-        "Portfolio of Luwiji, an aspiring security analyst featuring certifications, projects, and cybersecurity content.",
-    },
-  ],
+  "@type": "Person",
+  name: profile.name,
+  alternateName: "Luwiji",
+  url: SITE_URL,
+  jobTitle: profile.title,
+  email: `mailto:${profile.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Parañaque City", addressCountry: "PH" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Technological University of the Philippines – Manila" },
+  sameAs: [links.github, links.linkedin],
+  knowsAbout: ["Full-stack development", "Next.js", "TypeScript", "PostgreSQL", "AI engineering", "Cybersecurity"],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
-    >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-surface-base text-text-primary">
+    <html lang="en" className={`${inter.variable} ${mono.variable} ${serif.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col bg-bg text-fg">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <BackgroundNetwork />
         <Navbar />
-        <main id="main-content" className="flex-1 relative z-10">
+        <main id="main-content" className="flex-1">
           {children}
         </main>
         <Footer />

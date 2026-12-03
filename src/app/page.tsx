@@ -1,22 +1,22 @@
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Certifications from "@/components/Certifications";
-import Skills from "@/components/Skills";
-import Writeups from "@/components/Writeups";
-import Community from "@/components/Community";
-import Resume from "@/components/Resume";
-import Contact from "@/components/Contact";
+import Hero from "@/components/home/Hero";
+import About from "@/components/home/About";
+import Projects from "@/components/home/Projects";
+import Experience from "@/components/home/Experience";
+import Skills from "@/components/home/Skills";
+import Writing from "@/components/home/Writing";
+import Beyond from "@/components/home/Beyond";
+import Contact from "@/components/home/Contact";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <About />
-      <Certifications />
+      <Projects />
+      <Experience />
       <Skills />
-      <Writeups />
-      <Community />
-      <Resume />
+      <Writing />
+      <Beyond />
       <Contact />
     </>
   );

@@ -1,14 +1,10 @@
 import type { NextConfig } from "next";
 
-const repo = "my-portfolio";
-
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: `/${repo}`,
-  assetPrefix: `/${repo}/`,
-  pageExtensions: ["js", "jsx", "ts", "tsx"],
-  images: {
-    unoptimized: true,
+  // A stray lockfile in the home directory would otherwise be picked as the workspace root.
+  turbopack: { root: __dirname },
+  async redirects() {
+    return [{ source: "/blog", destination: "/writing", permanent: true }];
   },
 };
 
