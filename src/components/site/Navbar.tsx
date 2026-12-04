@@ -45,9 +45,11 @@ export default function Navbar() {
     const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
+    document.documentElement.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
+      document.documentElement.style.overflow = "";
     };
   }, [open]);
 
@@ -58,10 +60,14 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled || open ? "border-line bg-bg/85 backdrop-blur-md" : "border-transparent bg-bg/0"
+        open
+          ? "border-line bg-bg"
+          : scrolled
+            ? "border-line bg-bg/80 backdrop-blur-md"
+            : "border-transparent bg-bg/0"
       }`}
     >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -73,14 +79,14 @@ export default function Navbar() {
           <span className="ml-0.5 inline-block h-4 w-[7px] animate-blink bg-accent/80" aria-hidden="true" />
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => (
             <li key={item.id}>
               <Link
                 href={item.href}
                 aria-current={isActive(item.id) ? (item.kind === "route" ? "page" : "true") : undefined}
-                className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                  isActive(item.id) ? "text-fg" : "text-fg-muted hover:text-fg"
+                className={`relative py-2 text-[13px] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-out-expo)] ${
+                  isActive(item.id) ? "text-fg after:scale-x-100" : "text-fg-muted after:scale-x-0 hover:text-fg hover:after:scale-x-100"
                 }`}
               >
                 {item.label}
@@ -94,7 +100,7 @@ export default function Navbar() {
             href="/#contact"
             onClick={() => setOpen(false)}
             aria-current={contactActive ? "true" : undefined}
-            className="group inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-1.5 text-sm font-medium text-bg transition-colors hover:bg-accent-strong"
+            className="group inline-flex h-9 items-center gap-1.5 rounded-md bg-fg px-4 text-[13px] font-medium text-bg transition-colors duration-200 hover:bg-accent"
           >
             Contact
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
@@ -115,25 +121,34 @@ export default function Navbar() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-line bg-bg shadow-2xl shadow-black/60 lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-bg lg:hidden"
       >
-        <ul className="mx-auto flex max-w-6xl flex-col px-5 py-3 sm:px-8">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <Link
-                href={item.href}
-                onClick={() => setOpen(false)}
-                aria-current={isActive(item.id) ? (item.kind === "route" ? "page" : "true") : undefined}
-                className={`flex items-center justify-between border-b border-line py-3 text-base ${
-                  isActive(item.id) ? "text-fg" : "text-fg-secondary"
-                }`}
-              >
-                {item.label}
-                {isActive(item.id) && <span className="font-mono text-xs text-accent">●</span>}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mx-auto flex min-h-full max-w-[84rem] flex-col px-5 pb-10 pt-6 sm:px-8">
+          <ul className="border-t border-line">
+            {navItems.map((item, i) => (
+              <li key={item.id} className="animate-fade-up border-b border-line" style={{ animationDelay: `${i * 45}ms` }}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(item.id) ? (item.kind === "route" ? "page" : "true") : undefined}
+                  className={`flex items-baseline gap-5 py-4 font-serif text-[2.4rem] leading-none tracking-[-0.02em] ${
+                    isActive(item.id) ? "text-fg" : "text-fg-secondary"
+                  }`}
+                >
+                  <span className="font-mono text-[11px] tracking-normal text-fg-muted">{String(i + 1).padStart(2, "0")}</span>
+                  {item.label}
+                  {isActive(item.id) && <span className="ml-auto h-1.5 w-1.5 self-center rounded-full bg-accent" aria-hidden="true" />}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto pt-12">
+            <p className="eyebrow text-fg-muted">Get in touch</p>
+            <a href={`mailto:${profile.email}`} className="mt-3 block break-all text-xl text-fg">
+              {profile.email}
+            </a>
+          </div>
+        </div>
       </div>
     </header>
   );

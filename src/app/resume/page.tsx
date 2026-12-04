@@ -36,7 +36,7 @@ export default function ResumePage() {
           <p className="font-mono text-xs text-fg-muted">
             <span className="text-accent">❯</span> cat resume.md
           </p>
-          <h1 className="mt-4 font-serif text-5xl leading-none tracking-tight text-fg sm:text-6xl">Resume</h1>
+          <h1 className="text-h1 mt-4 text-fg">Resume</h1>
           <p className="mt-4 max-w-md text-fg-secondary">
             A readable version of my resume. Download the PDF for applications.
           </p>
@@ -55,7 +55,7 @@ export default function ResumePage() {
 
       <article
         aria-label={`${profile.name} resume`}
-        className="mt-10 overflow-hidden rounded-2xl border border-line bg-surface/95 shadow-2xl shadow-black/40"
+        className="mt-12 overflow-hidden rounded-lg border border-line bg-surface/90"
       >
         <div className="border-b border-line px-6 py-8 sm:px-10 sm:py-10">
           <p className="font-mono text-xs text-accent">
@@ -213,7 +213,7 @@ export default function ResumePage() {
         </div>
       </article>
 
-      <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-line bg-surface/95 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div className="mt-10 flex flex-col items-start gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-semibold text-fg">Interested in working together?</p>
           <p className="mt-1 text-sm text-fg-secondary">Email is the fastest way to reach me.</p>

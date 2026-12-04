@@ -6,7 +6,8 @@ import { CONTACT_FORM_ENDPOINT, profile } from "@/content/site";
 type State = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-md border border-line bg-bg px-3.5 py-2.5 text-sm text-fg placeholder:text-fg-muted transition-colors focus:border-accent focus:outline-none";
+  "mt-2 w-full border-0 border-b border-line-strong bg-transparent px-0 py-2.5 font-sans text-base normal-case tracking-normal text-fg placeholder:text-fg-muted transition-colors focus:border-accent focus:outline-none focus-visible:outline-none";
+const label = "block eyebrow text-fg-muted";
 
 export default function ContactForm() {
   const [state, setState] = useState<State>("idle");
@@ -30,30 +31,30 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-line bg-surface p-5 sm:p-6" aria-describedby="form-status">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm text-fg-secondary">
+    <form onSubmit={onSubmit} className="space-y-8" aria-describedby="form-status">
+      <div className="grid gap-8 sm:grid-cols-2">
+        <label className={label}>
           Name
-          <input name="name" type="text" required autoComplete="name" className={`${field} mt-1.5`} />
+          <input name="name" type="text" required autoComplete="name" className={field} />
         </label>
-        <label className="block text-sm text-fg-secondary">
+        <label className={label}>
           Email
-          <input name="email" type="email" required autoComplete="email" className={`${field} mt-1.5`} />
+          <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
       </div>
-      <label className="block text-sm text-fg-secondary">
+      <label className={label}>
         Subject
-        <input name="subject" type="text" required className={`${field} mt-1.5`} />
+        <input name="subject" type="text" required className={field} />
       </label>
-      <label className="block text-sm text-fg-secondary">
+      <label className={label}>
         Message
-        <textarea name="message" required rows={5} className={`${field} mt-1.5 resize-y`} />
+        <textarea name="message" required rows={4} className={`${field} resize-y`} />
       </label>
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-5 pt-2">
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-accent-strong disabled:cursor-wait disabled:opacity-60"
+          className="inline-flex h-11 items-center justify-center rounded-md bg-fg px-5 text-sm font-medium text-bg transition-colors duration-200 hover:bg-accent disabled:cursor-wait disabled:opacity-60"
         >
           {state === "sending" ? "Sending…" : "Send message"}
         </button>

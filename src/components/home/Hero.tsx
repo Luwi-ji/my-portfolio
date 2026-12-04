@@ -1,92 +1,114 @@
 import { links, profile } from "@/content/site";
-import { ArrowRight, File, GitHub, LinkedIn, MapPin } from "@/components/ui/Icons";
+import { ArrowDown, ArrowRight, GitHub, LinkedIn } from "@/components/ui/Icons";
 import { ButtonLink, Container } from "@/components/ui/primitives";
+import LocalTime from "./LocalTime";
 
 const session: { cmd: string; out: string[] }[] = [
-  { cmd: "whoami", out: ["lowel-jay rubino  (luwiji)"] },
-  { cmd: "cat focus.txt", out: ["full-stack engineering", "ai / ml engineering", "cybersecurity"] },
-  { cmd: "ls ~/building", out: ["studiskarte/   fal-premiere/"] },
+  { cmd: "whoami", out: ["lowel-jay rubino — luwiji"] },
+  { cmd: "cat focus.txt", out: ["full-stack · ai/ml · security"] },
+  {
+    cmd: "ls ~/building",
+    out: ["studiskarte/   live · 51–100 users", "fal-premiere/  booking + ledger", "wika-ph/       rag support bot"],
+  },
 ];
 
 export default function Hero() {
   return (
-    <section id="home" aria-labelledby="home-title" className="relative overflow-hidden">
-      <Container className="relative grid gap-14 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-28">
-        <div className="animate-fade-up">
-          <p className="flex items-center gap-2 text-sm text-fg-muted">
-            <MapPin size={15} />
-            {profile.location}
+    <section id="home" aria-labelledby="home-title" className="relative">
+      <Container className="flex min-h-[calc(100svh-4rem)] flex-col pb-10 pt-10 sm:pt-14">
+        {/* Meta row */}
+        <div className="grid animate-fade-up grid-cols-2 gap-y-2 border-b border-line pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted lg:grid-cols-12 lg:gap-x-8">
+          <p className="lg:col-span-3">{profile.title}</p>
+          <p className="text-right lg:col-span-3 lg:text-left">{profile.location}</p>
+          <p className="hidden lg:col-span-3 lg:block">
+            <LocalTime />
           </p>
-          <h1 id="home-title" className="mt-6 text-[clamp(2.75rem,7vw,5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-fg">
-            {profile.name}
-          </h1>
-          <p className="mt-5 font-serif text-2xl italic text-fg-secondary sm:text-3xl">{profile.title}</p>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-fg-secondary sm:text-lg">{profile.intro}</p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <ButtonLink href="#projects" variant="primary">
-              View projects
-              <ArrowRight size={16} />
-            </ButtonLink>
-            <ButtonLink href="/resume">
-              <File size={16} />
-              View resume
-            </ButtonLink>
-            <div className="ml-1 flex items-center gap-1">
-              <a
-                href={links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile (opens in a new tab)"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-fg-muted transition-colors hover:text-fg"
-              >
-                <LinkedIn size={18} />
-              </a>
-              <a
-                href={links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile (opens in a new tab)"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-fg-muted transition-colors hover:text-fg"
-              >
-                <GitHub size={18} />
-              </a>
-            </div>
-          </div>
+          <p className="hidden text-right lg:col-span-3 lg:block">Portfolio / 2026</p>
         </div>
 
-        <figure
-          className="animate-fade-up rounded-xl border border-line bg-surface/90 shadow-2xl shadow-black/50 [animation-delay:120ms]"
-          aria-label="Terminal summary"
+        {/* Name */}
+        <h1
+          id="home-title"
+          className="text-display mt-10 animate-fade-up text-fg [animation-delay:80ms] sm:mt-16 lg:mt-20"
         >
-          <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-            <span className="ml-3 font-mono text-xs text-fg-muted">~/luwiji — zsh</span>
-          </div>
-          <div className="space-y-4 p-5 font-mono text-[13px] leading-6 sm:p-6">
-            {session.map((s) => (
-              <div key={s.cmd}>
-                <p className="text-fg">
-                  <span className="text-accent">❯</span> {s.cmd}
-                </p>
-                {s.out.map((line) => (
-                  <p key={line} className="text-fg-muted">
-                    {line}
-                  </p>
-                ))}
+          <span className="block">Lowel-Jay</span>
+          <span className="block font-serif font-normal italic tracking-[-0.035em] text-fg-secondary">
+            Rubino
+            <span
+              className="ml-[0.06em] inline-block h-[0.62em] w-[0.09em] translate-y-[0.04em] animate-blink bg-accent align-baseline"
+              aria-hidden="true"
+            />
+          </span>
+        </h1>
+
+        <div className="mt-12 grid flex-1 gap-12 sm:mt-16 lg:grid-cols-12 lg:gap-x-8">
+          <div className="animate-fade-up [animation-delay:180ms] lg:col-span-6 xl:col-span-5">
+            <p className="text-lede max-w-[46ch] text-fg-secondary">{profile.intro}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <ButtonLink href="#projects" variant="primary">
+                View selected work
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+              </ButtonLink>
+              <ButtonLink href="/resume">Read resume</ButtonLink>
+              <div className="flex items-center">
+                <a
+                  href={links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile (opens in a new tab)"
+                  className="inline-flex h-11 w-11 items-center justify-center text-fg-muted transition-colors hover:text-fg"
+                >
+                  <LinkedIn size={18} />
+                </a>
+                <a
+                  href={links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile (opens in a new tab)"
+                  className="inline-flex h-11 w-11 items-center justify-center text-fg-muted transition-colors hover:text-fg"
+                >
+                  <GitHub size={18} />
+                </a>
               </div>
-            ))}
-            <p className="text-fg">
-              <span className="text-accent">❯</span>{" "}
-              <span className="inline-block h-4 w-2 translate-y-0.5 animate-blink bg-fg-secondary" aria-hidden="true" />
-            </p>
+            </div>
           </div>
-          <figcaption className="border-t border-line px-5 py-3 text-xs text-fg-muted sm:px-6">
-            Currently: founder at Studiskarte · co-founder at Fal-premiere · AI/ML intern at Wika PH
-          </figcaption>
-        </figure>
+
+          <figure
+            aria-label="Terminal summary"
+            className="animate-fade-up self-start border border-line bg-surface/80 backdrop-blur-[2px] [animation-delay:280ms] lg:col-span-5 lg:col-start-8 lg:rounded-lg"
+          >
+            <div className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] text-fg-muted">
+              <span>~/luwiji</span>
+              <span className="flex gap-1.5" aria-hidden="true">
+                <span className="h-2 w-2 rounded-full bg-line-strong" />
+                <span className="h-2 w-2 rounded-full bg-line-strong" />
+                <span className="h-2 w-2 rounded-full bg-line-strong" />
+              </span>
+            </div>
+            <div className="space-y-3.5 p-5 font-mono text-[12.5px] leading-6">
+              {session.map((s) => (
+                <div key={s.cmd}>
+                  <p className="text-fg">
+                    <span className="text-accent">❯</span> {s.cmd}
+                  </p>
+                  {s.out.map((line) => (
+                    <p key={line} className="whitespace-pre text-fg-muted">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </figure>
+        </div>
+
+        <a
+          href="#about"
+          className="group mt-16 flex items-center justify-between border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted transition-colors hover:text-fg"
+        >
+          <span>Scroll to explore</span>
+          <ArrowDown size={14} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+        </a>
       </Container>
     </section>
   );

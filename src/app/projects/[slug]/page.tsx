@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitHub } from "@/components/ui/Icons";
-import { Container, StatusPill, TagList } from "@/components/ui/primitives";
+import { Container, revealDelay, StackList, StatusLabel } from "@/components/ui/primitives";
 
 export const dynamicParams = false;
 
@@ -24,24 +24,32 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   };
 }
 
-function Block({ id, n, title, children }: { id: string; n: number; title: string; children: React.ReactNode }) {
+/** One chapter of the case study: numbered rail on the left, prose on the right. */
+function Chapter({ id, n, title, children }: { id: string; n: number; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24 border-t border-line py-10 first:border-t-0 first:pt-0">
-      <h2 id={`${id}-h`} className="flex items-baseline gap-3 text-lg font-semibold text-fg">
-        <span className="font-mono text-xs font-normal text-accent">{String(n).padStart(2, "0")}</span>
-        {title}
-      </h2>
-      <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-fg-secondary sm:text-base">{children}</div>
+    <section
+      id={id}
+      aria-labelledby={`${id}-h`}
+      className="grid scroll-mt-24 gap-6 border-t border-line py-12 lg:grid-cols-12 lg:gap-x-8 lg:py-16"
+      data-reveal
+    >
+      <div className="lg:col-span-3">
+        <p className="font-mono text-xs text-accent">{String(n).padStart(2, "0")}</p>
+        <h2 id={`${id}-h`} className="mt-2 eyebrow text-fg-muted">
+          {title}
+        </h2>
+      </div>
+      <div className="space-y-5 text-[16px] leading-[1.75] text-fg-secondary lg:col-span-8">{children}</div>
     </section>
   );
 }
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3">
+    <ul className="border-t border-line">
       {items.map((i) => (
-        <li key={i} className="flex gap-3">
-          <span className="mt-[11px] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+        <li key={i} className="flex gap-4 border-b border-line py-4">
+          <span className="mt-3 h-px w-4 shrink-0 bg-accent" aria-hidden="true" />
           <span>{i}</span>
         </li>
       ))}
@@ -58,200 +66,178 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const next = projects[(idx + 1) % projects.length];
   const phoneShots = project.images.length > 0 && project.images[0].height > project.images[0].width;
 
-  const blocks = [
-    { id: "overview", title: "Overview" },
-    { id: "problem", title: "Problem" },
-    { id: "role", title: "My role" },
-    { id: "architecture", title: "Architecture" },
-    { id: "stack", title: "Technology stack" },
-    ...(project.challenges.length > 0 ? [{ id: "challenges", title: "Engineering challenges" }] : []),
-    { id: "outcomes", title: "Outcomes" },
-    { id: "links", title: "Links" },
+  const chapters = [
+    "overview",
+    "problem",
+    "role",
+    "architecture",
+    "stack",
+    ...(project.challenges.length > 0 ? ["challenges"] : []),
+    "outcomes",
+    "links",
   ];
-  const num = (id: string) => blocks.findIndex((b) => b.id === id) + 1;
+  const num = (id: string) => chapters.indexOf(id) + 1;
+
+  const meta = [
+    { k: "Role", v: project.role },
+    { k: "Period", v: project.period },
+    ...(project.team ? [{ k: "Context", v: project.team }] : []),
+    ...(project.metric ? [{ k: "Traction", v: `${project.metric.value} ${project.metric.label}` }] : []),
+  ];
 
   return (
     <article>
-      <header className="border-b border-line">
-        <Container className="pb-14 pt-10 sm:pb-20 sm:pt-14">
-          <Link href="/#projects" className="group inline-flex items-center gap-2 text-sm text-fg-muted hover:text-fg">
-            <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" />
-            All projects
-          </Link>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <StatusPill status={project.status} />
-            <span className="font-mono text-xs text-fg-muted">case-study/{project.slug}</span>
+      <Container className="pb-16 pt-10 sm:pt-14">
+        <Link href="/#projects" className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted hover:text-fg">
+          <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
+          All work
+        </Link>
+
+        <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5">
+          <span className="font-mono text-xs text-accent">{String(idx + 1).padStart(2, "0")}</span>
+          <StatusLabel status={project.status} />
+        </div>
+
+        <h1 className="mt-8 animate-fade-up text-[clamp(2.9rem,8.5vw,8rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-fg">{project.name}</h1>
+        <p className="mt-6 max-w-[30ch] animate-fade-up font-serif text-[clamp(1.6rem,3vw,2.6rem)] italic leading-tight text-fg-secondary [animation-delay:100ms]">
+          {project.tagline}
+        </p>
+
+        <dl className="mt-14 grid grid-cols-2 border-t border-line lg:grid-cols-4">
+          {meta.map((m) => (
+            <div key={m.k} className="border-b border-line py-5 pr-4 lg:border-b-0">
+              <dt className="eyebrow text-fg-muted">{m.k}</dt>
+              <dd className="mt-2 text-sm text-fg">{m.v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {project.links.length > 0 && (
+          <div className="mt-10 flex flex-wrap gap-3">
+            {project.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium transition-colors duration-200 ${
+                  l.kind === "live" ? "bg-fg text-bg hover:bg-accent" : "border border-line-strong text-fg hover:border-fg-muted hover:bg-surface"
+                }`}
+              >
+                {l.kind === "github" && <GitHub size={16} />}
+                {l.label}
+                <ArrowUpRight size={14} />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
           </div>
-          <h1 className="mt-5 text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-none tracking-[-0.03em] text-fg">
-            {project.name}
-          </h1>
-          <p className="mt-4 max-w-2xl font-serif text-2xl italic text-fg-secondary sm:text-3xl">{project.tagline}</p>
-          <dl className="mt-10 grid gap-6 border-t border-line pt-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <dt className="font-mono text-xs uppercase tracking-wider text-fg-muted">Role</dt>
-              <dd className="mt-1.5 text-fg">{project.role}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs uppercase tracking-wider text-fg-muted">Period</dt>
-              <dd className="mt-1.5 text-fg">{project.period}</dd>
-            </div>
-            {project.team && (
-              <div>
-                <dt className="font-mono text-xs uppercase tracking-wider text-fg-muted">Context</dt>
-                <dd className="mt-1.5 text-fg">{project.team}</dd>
-              </div>
-            )}
-            {project.metric && (
-              <div>
-                <dt className="font-mono text-xs uppercase tracking-wider text-fg-muted">Traction</dt>
-                <dd className="mt-1.5 text-fg">
-                  {project.metric.value} {project.metric.label}
-                </dd>
-              </div>
-            )}
-          </dl>
-          {project.links.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {project.links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors ${
-                    l.kind === "live"
-                      ? "bg-accent text-bg hover:bg-accent-strong"
-                      : "border border-line-strong bg-surface text-fg hover:border-fg-muted"
-                  }`}
-                >
-                  {l.kind === "github" && <GitHub size={16} />}
-                  {l.label}
-                  <ArrowUpRight size={14} />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ))}
-            </div>
-          )}
-        </Container>
-      </header>
+        )}
+      </Container>
 
       {project.images.length > 0 && (
-        <div className="border-b border-line bg-surface">
-          <Container className="py-10 sm:py-14">
-            <ul
-              className={
-                phoneShots
-                  ? "flex snap-x gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-4 sm:overflow-visible"
-                  : "grid gap-6 md:grid-cols-2 [&>li:first-child]:md:col-span-2"
-              }
-            >
-              {project.images.map((img, i) => (
-                <li key={img.src} className={phoneShots ? "w-[62%] shrink-0 snap-start sm:w-auto" : ""}>
-                  <figure>
+        <Container className="pb-8">
+          <ul
+            className={
+              phoneShots
+                ? "flex snap-x gap-4 overflow-x-auto rounded-lg border border-line bg-surface p-6 [scrollbar-width:none] sm:grid sm:grid-cols-4 sm:gap-6 sm:overflow-visible sm:p-10"
+                : "grid gap-6 md:grid-cols-2 [&>li:first-child]:md:col-span-2"
+            }
+          >
+            {project.images.map((img, i) => (
+              <li key={img.src} className={phoneShots ? "w-[62%] shrink-0 snap-center sm:w-auto" : ""} data-reveal style={revealDelay(i * 70)}>
+                <figure>
+                  <div
+                    className={
+                      phoneShots
+                        ? "rounded-[24px] border border-line-strong bg-black p-[6px]"
+                        : "overflow-hidden rounded-lg border border-line bg-surface"
+                    }
+                  >
                     <Image
                       src={img.src}
                       alt={img.alt}
                       width={img.width}
                       height={img.height}
                       priority={i === 0}
-                      sizes={phoneShots ? "(min-width: 640px) 25vw, 62vw" : "(min-width: 768px) 50vw, 100vw"}
-                      className="w-full rounded-lg border border-line-strong bg-bg"
+                      sizes={phoneShots ? "(min-width: 640px) 22vw, 62vw" : "(min-width: 768px) 50vw, 100vw"}
+                      className={phoneShots ? "h-auto w-full rounded-[18px]" : "h-auto w-full transition-transform duration-700 ease-[var(--ease-out-expo)] hover:scale-[1.015]"}
                     />
-                    {img.caption && <figcaption className="mt-3 text-xs text-fg-muted">{img.caption}</figcaption>}
-                  </figure>
+                  </div>
+                  {img.caption && <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">{img.caption}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      )}
+
+      <Container className="pb-24 pt-8">
+        <Chapter id="overview" n={num("overview")} title="Overview">
+          <p className="text-lede text-fg">{project.overview}</p>
+        </Chapter>
+        <Chapter id="problem" n={num("problem")} title="Problem">
+          <p>{project.problem}</p>
+        </Chapter>
+        <Chapter id="role" n={num("role")} title="My role">
+          <p className="eyebrow text-fg-muted">What I personally built and owned</p>
+          <Bullets items={project.contributions} />
+          {project.teamContributions && (
+            <p className="border-l-2 border-line-strong pl-5 text-[15px]">
+              <span className="eyebrow mb-2 block text-fg-muted">Team context</span>
+              {project.teamContributions}
+            </p>
+          )}
+        </Chapter>
+        <Chapter id="architecture" n={num("architecture")} title="Architecture">
+          <Bullets items={project.architecture} />
+        </Chapter>
+        <Chapter id="stack" n={num("stack")} title="Technology">
+          <StackList items={project.stack} label={`${project.name} technologies`} className="text-sm text-fg-secondary" />
+        </Chapter>
+        {project.challenges.length > 0 && (
+          <Chapter id="challenges" n={num("challenges")} title="Engineering challenges">
+            <div className="grid gap-10 md:grid-cols-2">
+              {project.challenges.map((c, i) => (
+                <div key={c.title}>
+                  <p className="font-mono text-[11px] text-fg-muted">{String.fromCharCode(97 + i)}.</p>
+                  <h3 className="mt-2 text-lg font-medium tracking-[-0.01em] text-fg">{c.title}</h3>
+                  <p className="mt-2 text-[15px]">{c.body}</p>
+                </div>
+              ))}
+            </div>
+          </Chapter>
+        )}
+        <Chapter id="outcomes" n={num("outcomes")} title="Outcomes">
+          <Bullets items={project.outcomes} />
+        </Chapter>
+        <Chapter id="links" n={num("links")} title="Links">
+          {project.links.length > 0 ? (
+            <ul className="space-y-2">
+              {project.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-fg">
+                    <span className="link-u">{l.label}</span>
+                    <ArrowUpRight size={14} />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </li>
               ))}
             </ul>
-          </Container>
-        </div>
-      )}
-
-      <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[12rem_1fr] lg:gap-20">
-        <nav aria-label="Case study sections" className="hidden lg:block">
-          <ol className="sticky top-24 space-y-2 text-sm">
-            {blocks.map((b, i) => (
-              <li key={b.id}>
-                <a href={`#${b.id}`} className="flex gap-3 text-fg-muted transition-colors hover:text-fg">
-                  <span className="font-mono text-xs leading-5">{String(i + 1).padStart(2, "0")}</span>
-                  {b.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <div className="max-w-3xl">
-          <Block id="overview" n={num("overview")} title="Overview">
-            <p>{project.overview}</p>
-          </Block>
-          <Block id="problem" n={num("problem")} title="Problem">
-            <p>{project.problem}</p>
-          </Block>
-          <Block id="role" n={num("role")} title="My role">
-            <p className="font-mono text-xs text-fg-muted">What I personally built and owned</p>
-            <Bullets items={project.contributions} />
-            {project.teamContributions && (
-              <p className="rounded-lg border border-line bg-surface p-4 text-sm">
-                <span className="font-mono text-xs uppercase tracking-wider text-fg-muted">Team context · </span>
-                {project.teamContributions}
-              </p>
-            )}
-          </Block>
-          <Block id="architecture" n={num("architecture")} title="Architecture">
-            <Bullets items={project.architecture} />
-          </Block>
-          <Block id="stack" n={num("stack")} title="Technology stack">
-            <TagList items={project.stack} label={`${project.name} technologies`} />
-          </Block>
-          {project.challenges.length > 0 && (
-            <Block id="challenges" n={num("challenges")} title="Engineering challenges">
-              <div className="space-y-6">
-                {project.challenges.map((c) => (
-                  <div key={c.title}>
-                    <h3 className="font-medium text-fg">{c.title}</h3>
-                    <p className="mt-1.5">{c.body}</p>
-                  </div>
-                ))}
-              </div>
-            </Block>
+          ) : (
+            <p>The source code and a demo are not publicly available.</p>
           )}
-          <Block id="outcomes" n={num("outcomes")} title="Outcomes">
-            <Bullets items={project.outcomes} />
-          </Block>
-          <Block id="links" n={num("links")} title="Links">
-            {project.links.length > 0 ? (
-              <ul className="space-y-2">
-                {project.links.map((l) => (
-                  <li key={l.href}>
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
-                    >
-                      {l.label}
-                      <ArrowUpRight size={14} />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>The source code and a demo are not publicly available.</p>
-            )}
-          </Block>
+        </Chapter>
 
-          <Link
-            href={`/projects/${next.slug}`}
-            className="group mt-6 flex items-center justify-between gap-6 rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
-          >
-            <span>
-              <span className="block font-mono text-xs text-fg-muted">Next case study</span>
-              <span className="mt-1 block text-lg font-semibold text-fg group-hover:text-accent">{next.name}</span>
+        <Link href={`/projects/${next.slug}`} className="group mt-8 block border-t border-line pt-8">
+          <span className="eyebrow text-fg-muted">Next case study</span>
+          <span className="mt-4 flex items-center justify-between gap-6">
+            <span className="text-[clamp(2.4rem,7vw,6rem)] font-semibold leading-none tracking-[-0.045em] text-fg transition-colors duration-300 group-hover:text-accent">
+              {next.name}
             </span>
-            <ArrowRight size={20} className="text-fg-muted transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
+            <ArrowRight size={36} className="shrink-0 text-fg-muted transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2 group-hover:text-accent" />
+          </span>
+          <span className="mt-3 block font-serif text-xl italic text-fg-secondary">{next.tagline}</span>
+        </Link>
       </Container>
     </article>
   );

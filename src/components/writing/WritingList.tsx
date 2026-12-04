@@ -19,14 +19,14 @@ export default function WritingList() {
     .filter((g) => g.items.length > 0);
 
   const chip = (active: boolean) =>
-    `rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
-      active ? "border-fg bg-fg text-bg" : "border-line-strong text-fg-secondary hover:border-fg-muted hover:text-fg"
+    `relative pb-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:bg-fg after:transition-transform after:duration-500 after:ease-[var(--ease-out-expo)] ${
+      active ? "text-fg after:scale-x-100" : "text-fg-muted after:scale-x-0 hover:text-fg"
     }`;
 
   return (
     <div>
       <div className="space-y-4">
-        <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-x-6 gap-y-2">
           {(["All", ...available] as const).map((c) => (
             <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={chip(category === c)}>
               {c}

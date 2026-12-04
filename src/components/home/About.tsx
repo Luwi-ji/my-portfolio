@@ -1,50 +1,69 @@
+import Image from "next/image";
 import { education } from "@/content/profile";
 import { profile } from "@/content/site";
-import { Section, SectionHeader } from "@/components/ui/primitives";
+import { revealDelay, Section } from "@/components/ui/primitives";
 
 const facts = [
-  { label: "Education", value: `${education.degree}, ${education.school}`, sub: `${education.period} · ${education.notes.join(" · ")}` },
-  { label: "Based in", value: profile.location },
+  { label: "Education", value: "BS Computer Science", sub: `TUP Manila · ${education.period}` },
+  { label: "Recognition", value: education.notes[0] },
   { label: "Building", value: "Studiskarte, Fal-premiere" },
-  { label: "Focus", value: "Full-stack engineering, AI/ML, cybersecurity" },
+  { label: "Based in", value: profile.location },
 ];
 
 export default function About() {
   return (
-    <Section id="about" className="border-t border-line">
-      <SectionHeader id="about" index="01" command="cat about.md" title="Engineer by training, builder by habit." />
-      <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-        <div className="space-y-5 text-base leading-relaxed text-fg-secondary sm:text-lg">
-          <p>
-            I study Computer Science at the Technological University of the Philippines – Manila, and I spend most of my
-            time outside class shipping software. I like owning a problem from the first conversation to the production
-            database: understanding the people involved, designing the system, and writing the code that runs it.
-          </p>
-          <p>
-            That is how <span className="text-fg">Studiskarte</span> started: a marketplace for students, built
-            end to end and now live with real users. With <span className="text-fg">Fal-premiere</span>, I co-founded a
-            property management and booking platform and lead its full-stack architecture. Running these products
-            taught me to treat access control, data integrity, and safety as product features, not afterthoughts.
-          </p>
-          <p>
-            Alongside product work, I am an AI/ML engineering intern building a retrieval-augmented support chatbot,
-            and my cybersecurity internship focused on vulnerability assessment and network security. Earlier, as
-            UI/UX designer for Google Developer Groups on Campus at TUP Manila, I designed the chapter&apos;s website.
-            Those threads come together in the kind of software I want to build: practical, secure, and useful to the
-            people who depend on it.
-          </p>
+    <Section id="about" index="01" label="About" title="Engineer by training, builder by habit.">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-8">
+        <figure className="lg:col-span-4" data-reveal>
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-md bg-surface">
+            <Image
+              src="/images/lowel.webp"
+              alt="Portrait of Lowel-Jay Rubino"
+              fill
+              sizes="(min-width: 1024px) 30vw, 100vw"
+              className="object-cover grayscale-[85%] transition-[filter,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03] group-hover:grayscale-0"
+            />
+            <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5" aria-hidden="true" />
+          </div>
+          <figcaption className="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
+            <span>{profile.name}</span>
+            <span>Founder, Studiskarte</span>
+          </figcaption>
+        </figure>
+
+        <div className="lg:col-span-7 lg:col-start-6">
+          <blockquote className="font-serif text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.12] tracking-[-0.015em] text-fg" data-reveal>
+            “I like owning a problem from the first conversation to the production database.”
+          </blockquote>
+
+          <div className="mt-12 grid gap-8 text-[15.5px] leading-[1.75] text-fg-secondary md:grid-cols-2" data-reveal style={revealDelay(100)}>
+            <p>
+              I study Computer Science at the Technological University of the Philippines – Manila and spend most of my
+              time outside class shipping software. <span className="text-fg">Studiskarte</span> began that way: a
+              student marketplace I built end to end, now live with real users. With{" "}
+              <span className="text-fg">Fal-premiere</span>, I co-founded a property booking platform and lead its
+              full-stack architecture.
+            </p>
+            <p>
+              Running products taught me to treat access control, data integrity, and safety as features, not
+              afterthoughts. I&apos;m an AI/ML engineering intern building a retrieval-augmented support chatbot, my
+              cybersecurity internship focused on vulnerability assessment, and as UI/UX designer for GDG on Campus
+              TUP Manila I designed the chapter&apos;s website.
+            </p>
+          </div>
+
+          <dl className="mt-14 grid grid-cols-2 border-t border-line md:grid-cols-4" data-reveal style={revealDelay(160)}>
+            {facts.map((f) => (
+              <div key={f.label} className="border-b border-line py-5 pr-4 md:border-b-0">
+                <dt className="eyebrow text-fg-muted">{f.label}</dt>
+                <dd className="mt-2 text-sm text-fg">
+                  {f.value}
+                  {f.sub && <span className="mt-1 block text-xs text-fg-muted">{f.sub}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl className="divide-y divide-line self-start rounded-xl border border-line bg-surface">
-          {facts.map((f) => (
-            <div key={f.label} className="grid gap-1 px-5 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
-              <dt className="font-mono text-xs uppercase tracking-wider text-fg-muted sm:pt-0.5">{f.label}</dt>
-              <dd className="text-sm text-fg">
-                {f.value}
-                {f.sub && <span className="mt-1 block text-xs text-fg-muted">{f.sub}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </Section>
   );

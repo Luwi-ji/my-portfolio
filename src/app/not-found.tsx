@@ -8,7 +8,7 @@ export default function NotFound() {
         <span className="text-accent">❯</span> cd {"<requested-page>"}
       </p>
       <p className="mt-1 font-mono text-sm text-warn">bash: no such file or directory</p>
-      <h1 className="mt-8 font-serif text-5xl tracking-tight text-fg sm:text-6xl">Page not found.</h1>
+      <h1 className="text-h1 mt-8 text-fg">Page not found.</h1>
       <p className="mt-4 max-w-md text-fg-secondary">The page you&apos;re looking for doesn&apos;t exist or has moved.</p>
       <ButtonLink href="/" variant="primary" className="mt-10">
         <ArrowLeft size={16} />

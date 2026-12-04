@@ -1,71 +1,71 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
-import { ArrowUpRight } from "./Icons";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 export function Container({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>;
 }
 
+/** Stagger helper for [data-reveal] elements. */
+export const revealDelay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
+
+/**
+ * Home page section on a 12-column editorial grid: a sticky index rail on the
+ * left (cols 1–3) and the headline in cols 4–12. Children render full width so
+ * each section can compose its own layout against the same grid.
+ */
 export function Section({
   id,
-  className = "",
+  index,
+  label,
+  title,
+  lede,
+  aside,
   children,
-  labelledBy,
+  className = "",
 }: {
   id: string;
-  className?: string;
+  index: string;
+  label: string;
+  title: ReactNode;
+  lede?: ReactNode;
+  aside?: ReactNode;
   children: ReactNode;
-  labelledBy?: string;
+  className?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy ?? `${id}-title`} className={`py-20 sm:py-28 ${className}`}>
-      <Container>{children}</Container>
+    <section id={id} aria-labelledby={`${id}-title`} className={`relative py-24 sm:py-32 lg:py-40 ${className}`}>
+      <Container>
+        <div className="border-t border-line pt-6">
+          <header className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8">
+            <div className="flex items-baseline gap-4 lg:col-span-3 lg:block" data-reveal>
+              <p className="font-mono text-xs text-accent">{index}</p>
+              <p className="eyebrow text-fg-muted lg:mt-3">{label}</p>
+            </div>
+            <div className="lg:col-span-9" data-reveal style={revealDelay(80)}>
+              <h2 id={`${id}-title`} className="text-h2 max-w-[18ch] text-fg">
+                {title}
+              </h2>
+              {(lede || aside) && (
+                <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                  {lede && <p className="text-lede max-w-[56ch] text-fg-secondary">{lede}</p>}
+                  {aside}
+                </div>
+              )}
+            </div>
+          </header>
+          <div className="mt-16 sm:mt-20">{children}</div>
+        </div>
+      </Container>
     </section>
   );
 }
 
-/** Section header: mono index + command, editorial title, optional lede. */
-export function SectionHeader({
-  id,
-  index,
-  command,
-  title,
-  lede,
-  aside,
-}: {
-  id: string;
-  index: string;
-  command: string;
-  title: string;
-  lede?: ReactNode;
-  aside?: ReactNode;
-}) {
-  return (
-    <header className="mb-12 flex flex-col gap-6 sm:mb-16 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-2xl">
-        <p className="font-mono text-xs tracking-wide text-fg-muted">
-          <span className="text-accent">{index}</span>
-          <span className="mx-2 text-line-strong">/</span>
-          <span aria-hidden="true">$ </span>
-          {command}
-        </p>
-        <h2 id={`${id}-title`} className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-fg sm:text-5xl">
-          {title}
-        </h2>
-        {lede && <p className="mt-4 text-base leading-relaxed text-fg-secondary sm:text-lg">{lede}</p>}
-      </div>
-      {aside}
-    </header>
-  );
-}
-
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 active:translate-y-px";
+  "group/btn inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-medium transition-[background-color,border-color,color] duration-200";
 
 const buttonVariants = {
-  primary: "bg-accent text-bg hover:bg-accent-strong",
-  secondary: "border border-line-strong bg-surface text-fg hover:border-fg-muted hover:bg-elevated",
-  ghost: "text-fg-secondary hover:text-fg",
+  primary: "bg-fg text-bg hover:bg-accent",
+  secondary: "border border-line-strong text-fg hover:border-fg-muted hover:bg-surface",
 } as const;
 
 type ButtonLinkProps = Omit<ComponentProps<"a">, "href"> & {
@@ -74,7 +74,7 @@ type ButtonLinkProps = Omit<ComponentProps<"a">, "href"> & {
   external?: boolean;
 };
 
-/** Internal hrefs use next/link; external ones open in a new tab with a visible indicator. */
+/** Internal routes use next/link; external links open in a new tab with an announced hint. */
 export function ButtonLink({ href, variant = "secondary", external, className = "", children, ...rest }: ButtonLinkProps) {
   const cls = `${buttonBase} ${buttonVariants[variant]} ${className}`;
   if (external) {
@@ -99,56 +99,33 @@ export function ButtonLink({ href, variant = "secondary", external, className = 
   );
 }
 
-export function ExternalLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+/** Technology list set as running mono text instead of boxed chips. */
+export function StackList({ items, label, className = "" }: { items: string[]; label: string; className?: string }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-1 text-fg-secondary underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-accent ${className}`}
-    >
-      {children}
-      <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
-
-export function Tag({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded border border-line bg-surface px-2 py-0.5 font-mono text-[11px] leading-5 text-fg-secondary">
-      {children}
-    </span>
-  );
-}
-
-export function TagList({ items, label }: { items: string[]; label: string }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5" aria-label={label}>
-      {items.map((t) => (
-        <li key={t}>
-          <Tag>{t}</Tag>
+    <ul aria-label={label} className={`flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-fg-muted ${className}`}>
+      {items.map((t, i) => (
+        <li key={t} className="whitespace-nowrap">
+          {t}
+          {i < items.length - 1 && (
+            <span className="ml-2 text-line-strong" aria-hidden="true">
+              /
+            </span>
+          )}
         </li>
       ))}
     </ul>
   );
 }
 
-const statusTone: Record<string, string> = {
-  live: "text-accent border-accent/30 bg-accent-soft",
-  progress: "text-warn border-warn/30 bg-warn/10",
-  neutral: "text-fg-secondary border-line-strong bg-surface",
-};
-
-export function StatusPill({ status }: { status: string }) {
+export function StatusLabel({ status, className = "" }: { status: string; className?: string }) {
   const tone = status.startsWith("Live")
-    ? statusTone.live
+    ? "bg-accent shadow-[0_0_0_3px_rgba(94,227,161,0.15)]"
     : status === "In development" || status === "Ongoing"
-      ? statusTone.progress
-      : statusTone.neutral;
+      ? "bg-warn"
+      : "bg-fg-muted";
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${tone}`}>
-      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+    <span className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-fg-secondary ${className}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${tone}`} aria-hidden="true" />
       {status}
     </span>
   );

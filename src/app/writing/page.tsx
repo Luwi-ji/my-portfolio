@@ -19,7 +19,7 @@ export default function WritingPage() {
           <span className="text-accent">05</span>
           <span className="mx-2 text-line-strong">/</span>$ ls ~/journal
         </p>
-        <h1 className="mt-4 font-serif text-5xl leading-[1.05] tracking-tight text-fg sm:text-6xl">Engineering journal</h1>
+        <h1 className="text-h1 mt-4 text-fg">Engineering journal</h1>
         <p className="mt-5 text-lg leading-relaxed text-fg-secondary">
           I write to understand. Articles and lab notes are published in my Digital Garden, with wikilinks between related
           concepts.
