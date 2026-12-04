@@ -193,7 +193,15 @@ export default function ResumePage() {
               <ul className="space-y-3">
                 {beyond.map((b) => (
                   <li key={b.title}>
-                    <p className="text-sm text-fg">{b.title}</p>
+                    {b.href ? (
+                      <a href={b.href} target="_blank" rel="noopener noreferrer" className="group text-sm text-fg hover:text-accent">
+                        {b.title}
+                        <ArrowUpRight size={12} className="ml-1 inline text-fg-muted group-hover:text-accent" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <p className="text-sm text-fg">{b.title}</p>
+                    )}
                     <p className="font-mono text-xs text-fg-muted">
                       {b.role} · {b.date}
                     </p>

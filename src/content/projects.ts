@@ -113,7 +113,7 @@ export const projects: Project[] = [
     ],
     outcomes: [
       "Live at studiskarte.com with 51–100 registered users.",
-      "Pitched at BENTA at the Technological University of the Philippines.",
+      "Pitched at BENTA at the Technological University of the Philippines and featured in AWS User Group e:Novators Philippines' startup founders session.",
       "Ongoing: the product is under active development and launch hardening.",
     ],
     links: [{ label: "studiskarte.com", href: "https://studiskarte.com/", kind: "live" }],

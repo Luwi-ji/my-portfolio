@@ -177,7 +177,8 @@ export const beyond: BeyondItem[] = [
     title: "Google Search Day",
     role: "Invited panel speaker",
     date: "2026",
-    body: "Panel at the Google Philippines office on Google Search and emerging AI-powered search experiences.",
+    body: "Panel at the Google Philippines office on Google Search and emerging AI-powered search experiences, featured among seven Filipino Gen Z creators.",
+    href: "https://www.lionheartv.net/2026/06/what-are-you-searching-for-how-7-filipino-gen-zs-are-redefining-success-with-the-help-of-google-search/",
   },
   {
     title: "Cyber Network PH",
@@ -187,27 +188,38 @@ export const beyond: BeyondItem[] = [
     href: "https://www.facebook.com/share/g/1PARyoY95V/",
   },
   {
+    title: "AWS User Group e:Novators PH: Featured Startup Founders",
+    role: "Founder, featured speaker",
+    date: "Nov 2026",
+    body: "Featured as the founder of Studiskarte in a startup founders session run by the group's Start-Up Development Office.",
+    href: "https://www.instagram.com/p/DgUaducI5P2/",
+  },
+  {
     title: "BENTA: Studiskarte startup pitch",
     role: "Founder, pitch presenter",
     date: "2026",
-    body: "Presented Studiskarte at the Technological University of the Philippines, covering the problem, the solution, and its potential impact on the university community."
+    body: "Presented Studiskarte at the Technological University of the Philippines, covering the problem, the solution, and its potential impact on the university community.",
+    href: "https://www.facebook.com/share/1ANNwQb6sc/",
   },
   {
     title: "Jollibee Bida Best: Bida Pinoy",
     role: "Featured Bida Pinoy",
     date: "June 2026",
     body: "Selected as one of five featured Bida Pinoy, recognized for an entrepreneurial journey in food entrepreneurship and community involvement.",
+    href: "https://www.facebook.com/share/p/1ExVS7wFWZ/",
   },
   {
-    title: "Google Developer Student Club – TUP Manila",
-    role: "Project Manager",
+    title: "Google Developer Groups on Campus – TUP Manila",
+    role: "UI/UX Designer",
     date: "Nov 2023 – Aug 2024",
-    body: "Led a team of developers, coordinated delivery and task delegation, and acted as liaison between teams and stakeholders.",
+    body: "Designed the user interface of the chapter's official GDGoC – TUP Manila website.",
+    href: "https://www.facebook.com/share/p/1M2C2pk78v/",
   },
   {
     title: "The Philippine Artisan – Manila",
     role: "Junior Staff Writer",
     date: "Nov 2023 – Aug 2024",
-    body: "Wrote event coverage, features, and opinion columns, and interviewed students and faculty.",
+    body: "Selected as one of 32 junior staff from 225 applicants; wrote event coverage, features, and opinion columns, and interviewed students and faculty.",
+    href: "https://www.facebook.com/share/p/19gUxExjJN/",
   },
 ];

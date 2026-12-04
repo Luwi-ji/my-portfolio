@@ -29,7 +29,7 @@ export default function About() {
           <p>
             Alongside product work, I am an AI/ML engineering intern building a retrieval-augmented support chatbot,
             and my cybersecurity internship focused on vulnerability assessment and network security. Earlier, as
-            project manager for Google Developer Student Club at TUP Manila, I learned to lead a development team.
+            UI/UX designer for Google Developer Groups on Campus at TUP Manila, I designed the chapter&apos;s website.
             Those threads come together in the kind of software I want to build: practical, secure, and useful to the
             people who depend on it.
           </p>
