@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <article>
       <Container className="pb-16 pt-10 sm:pt-14">
-        <Link href="/#projects" className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted hover:text-fg">
+        <Link href="/#projects" className="group inline-flex items-center gap-2 eyebrow text-fg-muted hover:text-fg">
           <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
           All work
         </Link>
@@ -163,7 +163,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                       className={phoneShots ? "h-auto w-full rounded-[18px]" : "h-auto w-full transition-transform duration-700 ease-[var(--ease-out-expo)] hover:scale-[1.015]"}
                     />
                   </div>
-                  {img.caption && <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">{img.caption}</figcaption>}
+                  {img.caption && <figcaption className="mt-3 eyebrow text-fg-muted">{img.caption}</figcaption>}
                 </figure>
               </li>
             ))}

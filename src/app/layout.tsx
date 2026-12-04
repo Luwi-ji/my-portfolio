@@ -64,7 +64,7 @@ const jsonLd = {
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Parañaque City", addressCountry: "PH" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Technological University of the Philippines – Manila" },
-  sameAs: [links.github, links.linkedin],
+  sameAs: [links.github, links.linkedin, links.tryhackme, links.instagram],
   knowsAbout: ["Full-stack development", "Next.js", "TypeScript", "PostgreSQL", "AI engineering", "Cybersecurity"],
 };
 

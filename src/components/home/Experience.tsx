@@ -12,7 +12,7 @@ export default function Experience() {
             <div className="flex items-baseline justify-between gap-4 lg:col-span-3 lg:block">
               <p className="font-mono text-xs text-fg-secondary">{e.period}</p>
               {e.current && (
-                <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-accent lg:mt-3">
+                <p className="inline-flex items-center gap-2 eyebrow text-accent lg:mt-3">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                   Current
                 </p>

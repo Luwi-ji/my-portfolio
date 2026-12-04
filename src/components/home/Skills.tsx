@@ -45,14 +45,14 @@ export default function Skills() {
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col p-6 transition-colors duration-300 hover:bg-surface"
+                className="group flex h-full flex-col p-6 transition-colors duration-300 hover:bg-surface sm:p-8"
               >
                 <div className="flex items-start justify-between">
                   <Image src={c.badge} alt="" width={64} height={64} className="h-12 w-12 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105" />
                   <ArrowUpRight size={14} className="text-fg-muted transition-colors group-hover:text-accent" />
                 </div>
                 <p className="mt-8 font-medium leading-snug text-fg">{c.title}</p>
-                <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">
+                <p className="mt-1.5 eyebrow text-fg-muted">
                   {c.issuer} · {c.date}
                 </p>
                 <span className="sr-only"> (verify on Credly, opens in a new tab)</span>

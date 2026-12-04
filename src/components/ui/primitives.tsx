@@ -124,7 +124,7 @@ export function StatusLabel({ status, className = "" }: { status: string; classN
       ? "bg-warn"
       : "bg-fg-muted";
   return (
-    <span className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-fg-secondary ${className}`}>
+    <span className={`inline-flex items-center gap-2 eyebrow text-fg-secondary ${className}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${tone}`} aria-hidden="true" />
       {status}
     </span>

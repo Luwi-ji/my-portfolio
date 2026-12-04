@@ -43,7 +43,7 @@ export default function Contact() {
               </a>
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <CopyEmail email={profile.email} />
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+                <p className="eyebrow text-fg-muted">
                   Manila · <LocalTime />
                 </p>
               </div>

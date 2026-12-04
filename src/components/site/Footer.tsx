@@ -6,6 +6,7 @@ const external = [
   { label: "LinkedIn", href: links.linkedin },
   { label: "GitHub", href: links.github },
   { label: "TryHackMe", href: links.tryhackme },
+  { label: "Instagram", href: links.instagram },
   { label: "Digital Garden", href: links.garden },
 ];
 
@@ -64,7 +65,7 @@ export default function Footer() {
             <tspan fill="var(--color-elevated)">luwiji</tspan>
           </text>
         </svg>
-        <div className="flex flex-col gap-2 border-t border-line py-6 font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted sm:flex-row sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-line py-6 eyebrow text-fg-muted sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {profile.name}</p>
           <p>Designed &amp; built by {profile.handle} · Next.js</p>
         </div>

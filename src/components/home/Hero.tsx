@@ -17,7 +17,7 @@ export default function Hero() {
     <section id="home" aria-labelledby="home-title" className="relative">
       <Container className="flex min-h-[calc(100svh-4rem)] flex-col pb-10 pt-10 sm:pt-14">
         {/* Meta row */}
-        <div className="grid animate-fade-up grid-cols-2 gap-y-2 border-b border-line pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted lg:grid-cols-12 lg:gap-x-8">
+        <div className="grid animate-fade-up grid-cols-2 gap-y-2 border-b border-line pb-4 eyebrow text-fg-muted lg:grid-cols-12 lg:gap-x-8">
           <p className="lg:col-span-3">{profile.title}</p>
           <p className="text-right lg:col-span-3 lg:text-left">{profile.location}</p>
           <p className="hidden lg:col-span-3 lg:block">
@@ -104,7 +104,7 @@ export default function Hero() {
 
         <a
           href="#about"
-          className="group mt-16 flex items-center justify-between border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted transition-colors hover:text-fg"
+          className="group mt-16 flex items-center justify-between border-t border-line pt-4 eyebrow text-fg-muted transition-colors hover:text-fg"
         >
           <span>Scroll to explore</span>
           <ArrowDown size={14} className="transition-transform duration-300 group-hover:translate-y-0.5" />

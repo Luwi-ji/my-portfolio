@@ -9,7 +9,7 @@ function PhoneStage({ project }: { project: Project }) {
   const offsets = ["lg:mt-16", "lg:mt-0", "lg:mt-24", "lg:mt-8"];
   return (
     <div className="relative overflow-hidden rounded-lg border border-line bg-surface">
-      <div className="flex snap-x gap-4 overflow-x-auto px-6 pb-0 pt-10 [scrollbar-width:none] sm:gap-6 sm:px-10 sm:pt-14 lg:justify-center lg:overflow-visible lg:px-16">
+      <div className="flex snap-x gap-4 overflow-x-auto px-6 pt-10 [scrollbar-width:none] sm:gap-6 sm:px-10 sm:pt-12 lg:justify-center lg:overflow-visible lg:px-12">
         {project.images.map((img, i) => (
           <div
             key={img.src}
@@ -42,28 +42,50 @@ const flow = [
   { step: "Ledger entry", guard: "Append-only, balanced, integer centavos" },
 ];
 
-/** The implemented Fal-premiere workflow, drawn as a pipeline. */
+/**
+ * The implemented Fal-premiere workflow, drawn as a pipeline: one continuous
+ * track with a node per step, horizontal on desktop and vertical on mobile.
+ */
 function FlowStage() {
   return (
-    <div className="rounded-lg border border-line bg-surface p-6 sm:p-10">
-      <p className="eyebrow text-fg-muted">Implemented workflow</p>
-      <ol className="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4">
-        {flow.map((f, i) => (
-          <li key={f.step} className="relative bg-bg p-5 transition-colors duration-300 hover:bg-elevated">
-            <p className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</p>
-            <p className="mt-6 text-base font-medium text-fg">{f.step}</p>
-            <p className="mt-2 text-[13px] leading-relaxed text-fg-muted">{f.guard}</p>
-            {i < flow.length - 1 && (
-              <ArrowRight
-                size={14}
-                className="absolute -right-[7px] top-1/2 z-10 hidden -translate-y-1/2 bg-bg text-fg-muted md:block"
-                aria-hidden="true"
-              />
-            )}
-          </li>
-        ))}
+    <div className="rounded-lg border border-line bg-surface px-6 py-10 sm:px-10 sm:py-12 lg:px-12">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <p className="eyebrow text-fg-muted">Implemented workflow</p>
+        <p className="eyebrow text-fg-muted">Booking → verified payment</p>
+      </div>
+
+      <ol className="mt-12 grid md:grid-cols-4 md:gap-x-8">
+        {flow.map((f, i) => {
+          const last = i === flow.length - 1;
+          return (
+            <li key={f.step} className={`group/step relative pl-9 md:pl-0 ${last ? "" : "pb-10 md:pb-0"}`}>
+              {/* Vertical track (mobile) */}
+              {!last && <span className="absolute bottom-0 left-[5px] top-4 w-px bg-line-strong md:hidden" aria-hidden="true" />}
+
+              {/* Node + horizontal track (desktop) */}
+              <div className="absolute left-0 top-1 flex h-3 items-center md:static md:-mr-5 md:mb-8" aria-hidden="true">
+                <span className="relative flex h-[11px] w-[11px] shrink-0 items-center justify-center rounded-full border border-accent bg-bg transition-colors duration-300 group-hover/step:bg-accent">
+                  <span className="h-[3px] w-[3px] rounded-full bg-accent" />
+                </span>
+                {!last && (
+                  <span className="ml-3 hidden flex-1 items-center md:flex">
+                    <span className="h-px flex-1 bg-line-strong" />
+                    <ArrowRight size={12} className="-ml-1 text-fg-muted" />
+                  </span>
+                )}
+              </div>
+
+              <p className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
+              <p className="mt-3 text-lg font-medium tracking-[-0.015em] text-fg">{f.step}</p>
+              <p className="mt-2 max-w-[30ch] text-sm leading-relaxed text-fg-secondary">{f.guard}</p>
+            </li>
+          );
+        })}
       </ol>
-      <p className="mt-6 font-mono text-[11px] text-fg-muted">Screenshots will be added when the product opens to the public.</p>
+
+      <p className="mt-12 border-t border-line pt-5 text-sm text-fg-muted">
+        Screenshots will be added when the product opens to the public.
+      </p>
     </div>
   );
 }
@@ -84,7 +106,7 @@ export default function FeaturedProject({ project, index }: { project: Project; 
       <div data-reveal>{hasPhones ? <PhoneStage project={project} /> : <FlowStage />}</div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal style={revealDelay(80)}>
+        <div className="lg:sticky lg:top-28 lg:col-span-6 lg:self-start" data-reveal style={revealDelay(80)}>
           <div className="flex items-center gap-5">
             <span className="font-serif text-5xl leading-none text-fg-muted">{String(index + 1).padStart(2, "0")}</span>
             <StatusLabel status={project.status} />
@@ -97,7 +119,7 @@ export default function FeaturedProject({ project, index }: { project: Project; 
           <p className="mt-3 font-serif text-2xl italic text-fg-secondary">{project.tagline}</p>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7" data-reveal style={revealDelay(140)}>
+        <div className="lg:col-span-6" data-reveal style={revealDelay(140)}>
           <p className="text-lede text-fg-secondary">{project.overview.split(". ")[0]}.</p>
           <ul className="mt-8 border-t border-line">
             {project.highlights.map((h) => (

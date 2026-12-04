@@ -10,7 +10,7 @@ export default function Beyond() {
           const inner = (
             <>
               <div className="flex items-start justify-between gap-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">
+                <p className="eyebrow text-fg-muted">
                   {b.date} · {b.role}
                 </p>
                 {b.href && (

@@ -46,19 +46,18 @@ export default function ProjectIndex({ projects, offset }: { projects: Project[]
           <li key={p.slug} className="animate-page border-b border-line">
             <Link
               href={`/projects/${p.slug}`}
-              className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 gap-y-2 py-7 transition-colors duration-300 hover:bg-surface/60 md:grid-cols-12 md:gap-x-8 md:px-3"
+              className="group -mx-3 grid gap-y-2 px-3 py-7 transition-colors duration-300 hover:bg-surface/60 md:grid-cols-12 md:items-baseline md:gap-x-8"
             >
-              <span className="font-mono text-xs text-fg-muted md:col-span-1">
-                {String(offset + projects.indexOf(p) + 1).padStart(2, "0")}
+              {/* Rail: same columns as section indexes and experience dates. */}
+              <span className="flex items-baseline justify-between gap-4 font-mono text-[11px] text-fg-muted md:col-span-3 md:justify-start">
+                <span>{String(offset + projects.indexOf(p) + 1).padStart(2, "0")}</span>
+                <span>{p.period}</span>
               </span>
               <span className="text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-fg transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5 md:col-span-4 md:text-[2rem]">
                 {p.name}
               </span>
-              <span className="col-start-3 row-start-1 font-mono text-[11px] text-fg-muted md:order-last md:col-span-2 md:col-start-auto md:row-start-auto md:text-right">
-                {p.period}
-              </span>
-              <span className="col-span-3 text-[15px] text-fg-secondary md:col-span-3">{p.tagline}</span>
-              <span className="col-span-3 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted md:col-span-2">
+              <span className="text-[15px] text-fg-secondary md:col-span-3">{p.tagline}</span>
+              <span className="eyebrow flex items-center justify-between gap-4 text-fg-muted md:col-span-2">
                 {p.role}
                 <ArrowRight
                   size={16}

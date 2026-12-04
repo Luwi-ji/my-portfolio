@@ -14,7 +14,7 @@ export default function About() {
   return (
     <Section id="about" index="01" label="About" title="Engineer by training, builder by habit.">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-8">
-        <figure className="lg:col-span-4" data-reveal>
+        <figure className="max-w-sm lg:col-span-3 lg:max-w-none" data-reveal>
           <div className="group relative aspect-[4/5] overflow-hidden rounded-md bg-surface">
             <Image
               src="/images/lowel.webp"
@@ -25,13 +25,13 @@ export default function About() {
             />
             <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5" aria-hidden="true" />
           </div>
-          <figcaption className="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
-            <span>{profile.name}</span>
-            <span>Founder, Studiskarte</span>
+          <figcaption className="mt-4 flex flex-col gap-1 eyebrow">
+            <span className="text-fg-secondary">{profile.name}</span>
+            <span className="text-fg-muted">Founder, Studiskarte</span>
           </figcaption>
         </figure>
 
-        <div className="lg:col-span-7 lg:col-start-6">
+        <div className="lg:col-span-9 lg:col-start-4">
           <blockquote className="font-serif text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.12] tracking-[-0.015em] text-fg" data-reveal>
             “I like owning a problem from the first conversation to the production database.”
           </blockquote>

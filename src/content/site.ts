@@ -18,7 +18,8 @@ export const profile = {
 export const links = {
   github: "https://github.com/Luwi-ji",
   linkedin: "https://www.linkedin.com/in/lowel-rubino/",
-  tryhackme: "https://tryhackme.com/p/lowel.rubino29",
+  tryhackme: "https://tryhackme.com/p/Luwiji",
+  instagram: "https://www.instagram.com/lowel_j/",
   garden: "https://digitalgarden-three-sable.vercel.app",
   cyberNetworkPh: "https://www.facebook.com/share/g/1PARyoY95V/",
 } as const;

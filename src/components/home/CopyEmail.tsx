@@ -20,7 +20,7 @@ export default function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex h-9 items-center gap-2 rounded-md border border-line-strong px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-fg-secondary transition-colors hover:border-fg-muted hover:text-fg"
+      className="inline-flex h-9 items-center gap-2 rounded-md border border-line-strong px-3 eyebrow text-fg-secondary transition-colors hover:border-fg-muted hover:text-fg"
     >
       <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
     </button>
