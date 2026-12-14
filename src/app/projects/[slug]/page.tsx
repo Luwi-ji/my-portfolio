@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitHub } from "@/components/ui/Icons";
 import { Container, StackList, StatusLabel } from "@/components/ui/primitives";
+import BookingStage from "@/components/projects/BookingStage";
 
 export const dynamicParams = false;
 
@@ -102,7 +103,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           {project.tagline}
         </p>
 
-        <dl className="mt-14 grid grid-cols-2 border-t border-line lg:grid-cols-4">
+        <dl className={`mt-14 grid grid-cols-2 border-t border-line ${meta.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {meta.map((m) => (
             <div key={m.k} className="border-b border-line py-5 pr-4 lg:border-b-0">
               <dt className="eyebrow text-fg-muted">{m.k}</dt>
@@ -133,7 +134,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         )}
       </Container>
 
-      {project.images.length > 0 && (
+      {project.images.length > 0 ? (
         <Container className="pb-8">
           <ul
             className={
@@ -168,7 +169,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             ))}
           </ul>
         </Container>
-      )}
+      ) : project.slug === "fal-premiere" ? (
+        <Container className="pb-8">
+          <BookingStage />
+        </Container>
+      ) : null}
 
       <Container className="pb-24 pt-8">
         <Chapter id="overview" n={num("overview")} title="Overview">
@@ -198,7 +203,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <div className="grid gap-10 md:grid-cols-2">
               {project.challenges.map((c, i) => (
                 <div key={c.title}>
-                  <p className="font-mono text-[11px] text-fg-muted">{String.fromCharCode(97 + i)}.</p>
+                  <p className="font-mono text-[11px] text-fg-muted">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-2 text-lg font-medium tracking-[-0.01em] text-fg">{c.title}</h3>
                   <p className="mt-2 text-[15px]">{c.body}</p>
                 </div>
@@ -227,7 +232,21 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           )}
         </Chapter>
 
-        <Link href={`/projects/${next.slug}`} className="group mt-8 block border-t border-line pt-8">
+        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[42ch] text-[15px] text-fg-secondary">
+            Building something in this territory? I take on scoped builds and reviews directly with the people who own
+            the product.
+          </p>
+          <Link
+            href="/#contact"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-fg transition-colors hover:text-accent"
+          >
+            <span className="link-u">Start a project</span>
+            <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </div>
+
+        <Link href={`/projects/${next.slug}`} className="group mt-14 block border-t border-line pt-8">
           <span className="eyebrow text-fg-muted">Next case study</span>
           <span className="mt-4 flex items-center justify-between gap-6">
             <span className="text-[clamp(2.4rem,7vw,6rem)] font-semibold leading-none tracking-[-0.045em] text-fg transition-colors duration-300 group-hover:text-accent">
