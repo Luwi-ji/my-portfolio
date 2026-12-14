@@ -67,7 +67,7 @@ export default function Footer() {
         </svg>
         <div className="flex flex-col gap-2 border-t border-line py-6 eyebrow text-fg-muted sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {profile.name}</p>
-          <p>Designed &amp; built by {profile.handle} · Next.js</p>
+          <p>{profile.location}</p>
         </div>
       </Container>
     </footer>

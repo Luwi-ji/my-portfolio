@@ -100,7 +100,7 @@ export default function Navbar() {
             href="/#contact"
             onClick={() => setOpen(false)}
             aria-current={contactActive ? "true" : undefined}
-            className="group inline-flex h-9 items-center gap-1.5 rounded-md bg-fg px-4 text-[13px] font-medium text-bg transition-colors duration-200 hover:bg-accent"
+            className="group inline-flex h-11 items-center gap-1.5 rounded-md bg-fg px-4 text-[13px] font-medium text-bg transition-colors duration-200 hover:bg-accent"
           >
             Contact
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
@@ -108,7 +108,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-fg lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}

@@ -1,7 +1,7 @@
 import { articles, latestArticles, writingCategories } from "@/content/writing";
 import ArticleRow from "@/components/writing/ArticleRow";
 import { ArrowRight } from "@/components/ui/Icons";
-import { ButtonLink, revealDelay, Section } from "@/components/ui/primitives";
+import { ButtonLink, Section } from "@/components/ui/primitives";
 
 export default function Writing() {
   const counts = writingCategories
@@ -11,7 +11,7 @@ export default function Writing() {
   return (
     <Section
       id="writing"
-      index="05"
+      index="06"
       label="Journal"
       title="Notes from learning in public."
       lede="Articles and lab write-ups, starting with a series on networking, Linux, and vulnerability scanning."
@@ -23,7 +23,7 @@ export default function Writing() {
       }
     >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-8">
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:col-span-3 lg:flex-col" aria-label="Categories" data-reveal>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:col-span-3 lg:flex-col" aria-label="Categories">
           {counts.map((c) => (
             <li key={c.category} className="text-sm text-fg-secondary">
               {c.category}
@@ -31,7 +31,7 @@ export default function Writing() {
             </li>
           ))}
         </ul>
-        <ul className="border-t border-line lg:col-span-9" data-reveal style={revealDelay(80)}>
+        <ul className="border-t border-line lg:col-span-9">
           {latestArticles.map((a) => (
             <li key={a.href} className="border-b border-line">
               <ArticleRow article={a} />

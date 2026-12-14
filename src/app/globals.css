@@ -61,7 +61,7 @@
 /* ---------- Type scale ---------- */
 
 @utility text-display {
-  font-size: clamp(3.4rem, 15vw, 11.5rem);
+  font-size: clamp(3.4rem, 13vw, 10.2rem);
   line-height: 0.86;
   letter-spacing: -0.055em;
   font-weight: 600;
@@ -150,24 +150,8 @@ body {
   top: 1rem;
 }
 
-/* ---------- Scroll reveal ----------
- * Only hides content once JS has marked <html class="js">, so content is never
- * lost without JavaScript. RevealObserver adds .is-in when elements enter view.
- */
-@media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal] {
-    opacity: 0;
-    transform: translateY(22px);
-    transition:
-      opacity 0.9s var(--ease-out-expo),
-      transform 0.9s var(--ease-out-expo);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  html.js [data-reveal].is-in {
-    opacity: 1;
-    transform: none;
-  }
-}
+/* Content is never hidden behind a scroll reveal: the page enters once with the
+ * hero and responds to the pointer afterwards. Sections do not fade in. */
 
 @media (prefers-reduced-motion: reduce) {
   html {

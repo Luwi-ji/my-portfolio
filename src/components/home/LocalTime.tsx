@@ -22,7 +22,7 @@ export default function LocalTime() {
 
   return (
     <time aria-label="Local time in Manila" className="tabular-nums">
-      {now ?? "--:--"} PHT
+      {now ? `${now} PHT` : ""}
     </time>
   );
 }

@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { credentials, skillGroups } from "@/content/profile";
 import { ArrowUpRight } from "@/components/ui/Icons";
-import { revealDelay, Section } from "@/components/ui/primitives";
+import { Section } from "@/components/ui/primitives";
 
 export default function Skills() {
   return (
-    <Section id="skills" index="04" label="Capabilities" title="The tools I reach for.">
+    <Section id="skills" index="05" label="Capabilities" title="The tools I reach for.">
       <dl className="border-t border-line">
-        {skillGroups.map((g, i) => (
-          <div key={g.label} className="grid gap-4 border-b border-line py-8 lg:grid-cols-12 lg:gap-x-8 lg:py-10" data-reveal style={revealDelay(i * 40)}>
+        {skillGroups.map((g) => (
+          <div key={g.label} className="grid gap-4 border-b border-line py-8 lg:grid-cols-12 lg:gap-x-8 lg:py-10">
             <dt className="lg:col-span-3">
               <span className="eyebrow text-fg-muted">{g.label}</span>
               <span className="ml-2 font-mono text-[11px] text-fg-muted">{String(g.items.length).padStart(2, "0")}</span>
@@ -32,13 +32,13 @@ export default function Skills() {
       </dl>
 
       <div className="mt-24 grid gap-8 lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:col-span-3" data-reveal>
+        <div className="lg:col-span-3">
           <h3 id="credentials" className="eyebrow text-fg-muted">
             Certifications
           </h3>
           <p className="mt-3 max-w-[28ch] text-sm text-fg-secondary">Verifiable on Credly.</p>
         </div>
-        <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:col-span-9 xl:grid-cols-4" data-reveal style={revealDelay(80)}>
+        <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:col-span-9 xl:grid-cols-4">
           {credentials.map((c) => (
             <li key={c.title} className="bg-bg">
               <a

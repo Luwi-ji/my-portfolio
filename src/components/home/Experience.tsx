@@ -5,10 +5,10 @@ import { Section } from "@/components/ui/primitives";
 
 export default function Experience() {
   return (
-    <Section id="experience" index="03" label="Experience" title="Where I’ve been building.">
+    <Section id="experience" index="04" label="Experience" title="Where I’ve been building.">
       <ol className="border-t border-line">
         {experience.map((e) => (
-          <li key={`${e.org}-${e.role}`} className="grid gap-6 border-b border-line py-12 lg:grid-cols-12 lg:gap-x-8 lg:py-16" data-reveal>
+          <li key={`${e.org}-${e.role}`} className="grid gap-6 border-b border-line py-12 lg:grid-cols-12 lg:gap-x-8 lg:py-16">
             <div className="flex items-baseline justify-between gap-4 lg:col-span-3 lg:block">
               <p className="font-mono text-xs text-fg-secondary">{e.period}</p>
               {e.current && (

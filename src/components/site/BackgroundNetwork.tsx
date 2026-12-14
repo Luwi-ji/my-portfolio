@@ -75,7 +75,7 @@ export default function BackgroundNetwork() {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // Density scales with viewport area so phones stay light and wide screens stay full.
-      const target = Math.round(Math.min(170, Math.max(45, (w * h) / 9500)));
+      const target = Math.round(Math.min(90, Math.max(30, (w * h) / 14000)));
       for (const n of nodes) {
         n.x *= w / prevW;
         n.y *= h / prevH;
@@ -167,15 +167,10 @@ export default function BackgroundNetwork() {
         }
         const light = Math.max(influence, n.glow);
         const alpha = Math.min(1, n.alpha * pulse + light * 0.6);
-        if (light > 0.05) {
-          ctx.shadowColor = `rgba(${n.rgb}, ${0.6 * light})`;
-          ctx.shadowBlur = 14 * light;
-        }
         ctx.fillStyle = `rgba(${n.rgb}, ${alpha})`;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r * (1 + light * 0.8), 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r * (1 + light * 0.9), 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
 
       // Dashed tracer from the cursor to the closest node.
@@ -239,5 +234,11 @@ export default function BackgroundNetwork() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-70 [mask-image:linear-gradient(to_bottom,black_50%,transparent_92%)]"
+    />
+  );
 }

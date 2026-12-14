@@ -1,12 +1,9 @@
 import Link from "next/link";
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 export function Container({ className = "", children }: { className?: string; children: ReactNode }) {
   return <div className={`mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>;
 }
-
-/** Stagger helper for [data-reveal] elements. */
-export const revealDelay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 /**
  * Home page section on a 12-column editorial grid: a sticky index rail on the
@@ -33,15 +30,15 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`relative py-24 sm:py-32 lg:py-40 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`relative py-20 sm:py-24 lg:py-28 ${className}`}>
       <Container>
         <div className="border-t border-line pt-6">
           <header className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8">
-            <div className="flex items-baseline gap-4 lg:col-span-3 lg:block" data-reveal>
+            <div className="flex items-baseline gap-4 lg:col-span-3 lg:block">
               <p className="font-mono text-xs text-accent">{index}</p>
               <p className="eyebrow text-fg-muted lg:mt-3">{label}</p>
             </div>
-            <div className="lg:col-span-9" data-reveal style={revealDelay(80)}>
+            <div className="lg:col-span-9">
               <h2 id={`${id}-title`} className="text-h2 max-w-[18ch] text-fg">
                 {title}
               </h2>

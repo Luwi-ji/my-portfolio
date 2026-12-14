@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { links, profile } from "@/content/site";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
-import { Container, revealDelay } from "@/components/ui/primitives";
+import { Container } from "@/components/ui/primitives";
 import ContactForm from "./ContactForm";
 import CopyEmail from "./CopyEmail";
 import LocalTime from "./LocalTime";
@@ -14,25 +14,25 @@ const channels = [
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative pb-24 pt-24 sm:pb-32 sm:pt-32 lg:pt-40">
+    <section id="contact" aria-labelledby="contact-title" className="relative pb-20 pt-20 sm:pb-24 sm:pt-24 lg:pt-28">
       <Container>
         <div className="border-t border-line pt-6">
-          <div className="flex items-baseline gap-4" data-reveal>
-            <p className="font-mono text-xs text-accent">07</p>
+          <div className="flex items-baseline gap-4">
+            <p className="font-mono text-xs text-accent">08</p>
             <p className="eyebrow text-fg-muted">Contact</p>
           </div>
 
-          <h2 id="contact-title" className="mt-12 text-[clamp(3rem,10vw,9.5rem)] font-semibold leading-[0.88] tracking-[-0.05em] text-fg" data-reveal style={revealDelay(60)}>
+          <h2 id="contact-title" className="mt-12 text-[clamp(3rem,10vw,9.5rem)] font-semibold leading-[0.88] tracking-[-0.05em] text-fg">
             Let’s build
             <br />
             <span className="font-serif font-normal italic tracking-[-0.03em] text-fg-secondary">something useful.</span>
           </h2>
 
           <div className="mt-14 grid gap-16 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-6" data-reveal style={revealDelay(120)}>
+            <div className="lg:col-span-6">
               <p className="text-lede max-w-[46ch] text-fg-secondary">
-                Recruiters, engineering teams, and founders working on real problems: I&apos;d like to hear from you.
-                Email is the fastest way to reach me.
+                Send a short brief: what you are building, where it is stuck, and your timeline. I answer every message
+                myself. If I am not the right fit, I will say so and point you somewhere better.
               </p>
               <a
                 href={`mailto:${profile.email}`}
@@ -82,7 +82,7 @@ export default function Contact() {
               </ul>
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-8" data-reveal style={revealDelay(180)}>
+            <div className="lg:col-span-5 lg:col-start-8">
               <p className="eyebrow mb-8 text-fg-muted">Or send a message</p>
               <ContactForm />
             </div>

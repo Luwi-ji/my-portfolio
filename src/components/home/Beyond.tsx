@@ -1,12 +1,12 @@
 import { beyond } from "@/content/profile";
 import { ArrowUpRight } from "@/components/ui/Icons";
-import { revealDelay, Section } from "@/components/ui/primitives";
+import { Section } from "@/components/ui/primitives";
 
 export default function Beyond() {
   return (
-    <Section id="beyond" index="06" label="Beyond engineering" title="Community, stages, and recognition.">
+    <Section id="beyond" index="07" label="Beyond engineering" title="Community, stages, and recognition.">
       <ul className="grid border-l border-t border-line md:grid-cols-2 xl:grid-cols-3">
-        {beyond.map((b, i) => {
+        {beyond.map((b) => {
           const inner = (
             <>
               <div className="flex items-start justify-between gap-4">
@@ -22,7 +22,7 @@ export default function Beyond() {
             </>
           );
           return (
-            <li key={b.title} className="border-b border-r border-line" data-reveal style={revealDelay((i % 3) * 60)}>
+            <li key={b.title} className="border-b border-r border-line">
               {b.href ? (
                 <a href={b.href} target="_blank" rel="noopener noreferrer" className="group block h-full p-6 transition-colors duration-300 hover:bg-surface sm:p-8">
                   {inner}

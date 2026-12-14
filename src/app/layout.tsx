@@ -3,8 +3,6 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import BackToTop from "@/components/site/BackToTop";
-import BackgroundNetwork from "@/components/site/BackgroundNetwork";
-import RevealObserver from "@/components/site/RevealObserver";
 import { links, profile, SITE_URL } from "@/content/site";
 import "./globals.css";
 
@@ -50,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c0e",
+  themeColor: "#09090a",
   colorScheme: "dark",
 };
 
@@ -71,23 +69,17 @@ const jsonLd = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${serif.variable} antialiased`}>
-      <head>
-        {/* Marks JS as available before paint so scroll reveals never hide content for no-JS visitors. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
       <body className="flex min-h-dvh flex-col bg-bg text-fg">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <BackgroundNetwork />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}
         </main>
         <Footer />
         <BackToTop />
-        <RevealObserver />
       </body>
     </html>
   );

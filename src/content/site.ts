@@ -10,7 +10,7 @@ export const profile = {
   email: "lowel.rubino29@gmail.com",
   resume: "/Rubino_Resume.pdf",
   intro:
-    "I build software products, explore emerging technologies, and turn ideas into practical solutions. My work spans full-stack engineering, AI-powered applications, and cybersecurity, with a focus on building technology that solves meaningful real-world problems.",
+    "I build web products for small teams: the database, the auth, the interface, and the deploy. Studiskarte is a student marketplace I shipped end to end and run today; Fal-premiere is a booking platform I co-founded and lead.",
   description:
     "Lowel-Jay Rubino (Luwiji) is a software engineer and product builder from the Philippines working across full-stack engineering, AI/ML, and cybersecurity. Founder of Studiskarte and co-founder of Fal-premiere.",
 } as const;
@@ -34,6 +34,7 @@ export const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/xdaqwqvg";
 export const navItems = [
   { id: "home", label: "Home", href: "/", kind: "section" },
   { id: "about", label: "About", href: "/#about", kind: "section" },
+  { id: "services", label: "Services", href: "/#services", kind: "section" },
   { id: "projects", label: "Projects", href: "/#projects", kind: "section" },
   { id: "experience", label: "Experience", href: "/#experience", kind: "section" },
   { id: "skills", label: "Skills", href: "/#skills", kind: "section" },

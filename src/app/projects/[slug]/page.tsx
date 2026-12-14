@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitHub } from "@/components/ui/Icons";
-import { Container, revealDelay, StackList, StatusLabel } from "@/components/ui/primitives";
+import { Container, StackList, StatusLabel } from "@/components/ui/primitives";
 
 export const dynamicParams = false;
 
@@ -31,7 +31,6 @@ function Chapter({ id, n, title, children }: { id: string; n: number; title: str
       id={id}
       aria-labelledby={`${id}-h`}
       className="grid scroll-mt-24 gap-6 border-t border-line py-12 lg:grid-cols-12 lg:gap-x-8 lg:py-16"
-      data-reveal
     >
       <div className="lg:col-span-3">
         <p className="font-mono text-xs text-accent">{String(n).padStart(2, "0")}</p>
@@ -144,7 +143,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             }
           >
             {project.images.map((img, i) => (
-              <li key={img.src} className={phoneShots ? "w-[62%] shrink-0 snap-center sm:w-auto" : ""} data-reveal style={revealDelay(i * 70)}>
+              <li key={img.src} className={phoneShots ? "w-[62%] shrink-0 snap-center sm:w-auto" : ""}>
                 <figure>
                   <div
                     className={

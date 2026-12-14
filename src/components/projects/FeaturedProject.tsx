@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
-import { revealDelay, StackList, StatusLabel } from "@/components/ui/primitives";
+import { StackList, StatusLabel } from "@/components/ui/primitives";
 
 /** Phone screenshots set in device frames on a quiet stage, staggered for depth. */
 function PhoneStage({ project }: { project: Project }) {
@@ -35,6 +35,32 @@ function PhoneStage({ project }: { project: Project }) {
   );
 }
 
+/* ---------- Fal-premiere: the implemented workflow, drawn as its own UI ---------- */
+
+type Cell = { day: number; state?: "reserved" | "pending" | "blocked" };
+
+// October starts on a Thursday: three leading blanks, then the month.
+const cells: Cell[] = [
+  ...Array.from({ length: 3 }, () => ({ day: 0, state: "blocked" as const })),
+  ...Array.from({ length: 31 }, (_, i) => {
+    const day = i + 1;
+    const state =
+      [4, 5, 6, 11, 18, 19, 25].includes(day)
+        ? ("reserved" as const)
+        : [7, 12, 20, 26].includes(day)
+          ? ("pending" as const)
+          : undefined;
+    return { day, state };
+  }),
+];
+
+const ledger = [
+  { date: "Oct 04", ref: "REF-0913", guest: "M. Cruz", amount: "₱4,500", state: "Verified" },
+  { date: "Oct 07", ref: "REF-0918", guest: "A. Reyes", amount: "₱6,200", state: "Review" },
+  { date: "Oct 11", ref: "REF-0924", guest: "L. Santos", amount: "₱3,800", state: "Verified" },
+  { date: "Oct 18", ref: "REF-0931", guest: "J. Dela Cruz", amount: "₱7,100", state: "Verified" },
+];
+
 const flow = [
   { step: "Reservation hold", guard: "Overlaps rejected by a PostgreSQL exclusion constraint" },
   { step: "Payment proof", guard: "Duplicate references and re-used images detected server-side" },
@@ -42,50 +68,106 @@ const flow = [
   { step: "Ledger entry", guard: "Append-only, balanced, integer centavos" },
 ];
 
-/**
- * The implemented Fal-premiere workflow, drawn as a pipeline: one continuous
- * track with a node per step, horizontal on desktop and vertical on mobile.
- */
-function FlowStage() {
+function BookingStage() {
   return (
-    <div className="rounded-lg border border-line bg-surface px-6 py-10 sm:px-10 sm:py-12 lg:px-12">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <p className="eyebrow text-fg-muted">Implemented workflow</p>
-        <p className="eyebrow text-fg-muted">Booking → verified payment</p>
+    <div className="rounded-lg border border-line bg-surface p-3 sm:p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-2 pb-4">
+        <p className="eyebrow text-fg-muted">Interface preview · reservation desk</p>
+        <p className="eyebrow text-fg-muted">Sunrise Villa · October</p>
       </div>
 
-      <ol className="mt-12 grid md:grid-cols-4 md:gap-x-8">
-        {flow.map((f, i) => {
-          const last = i === flow.length - 1;
-          return (
-            <li key={f.step} className={`group/step relative pl-9 md:pl-0 ${last ? "" : "pb-10 md:pb-0"}`}>
-              {/* Vertical track (mobile) */}
-              {!last && <span className="absolute bottom-0 left-[5px] top-4 w-px bg-line-strong md:hidden" aria-hidden="true" />}
+      <div className="grid gap-3 lg:grid-cols-5">
+        {/* Calendar */}
+        <div className="flex flex-col rounded-md border border-line bg-bg p-4 sm:p-5 lg:col-span-3">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-medium text-fg">Availability</p>
+            <div className="flex items-center gap-4">
+              <span className="flex items-center gap-1.5 eyebrow text-fg-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                Held
+              </span>
+              <span className="flex items-center gap-1.5 eyebrow text-fg-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden="true" />
+                Review
+              </span>
+            </div>
+          </div>
 
-              {/* Node + horizontal track (desktop) */}
-              <div className="absolute left-0 top-1 flex h-3 items-center md:static md:-mr-5 md:mb-8" aria-hidden="true">
-                <span className="relative flex h-[11px] w-[11px] shrink-0 items-center justify-center rounded-full border border-accent bg-bg transition-colors duration-300 group-hover/step:bg-accent">
-                  <span className="h-[3px] w-[3px] rounded-full bg-accent" />
+          <div className="mt-4 grid grid-cols-7 gap-1 font-mono text-[10px] text-fg-muted">
+            {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+              <span key={`${d}-${i}`} className="pb-1 text-center">
+                {d}
+              </span>
+            ))}
+            {cells.map((c, i) =>
+              c.day === 0 ? (
+                <span key={`pad-${i}`} aria-hidden="true" />
+              ) : (
+                <span
+                  key={c.day}
+                  className={`flex h-9 items-center justify-center rounded text-[11px] tabular-nums ${
+                    c.state === "reserved"
+                      ? "bg-accent/15 text-fg ring-1 ring-inset ring-accent/50"
+                      : c.state === "pending"
+                        ? "bg-warn/10 text-fg ring-1 ring-inset ring-warn/40"
+                        : "text-fg-muted ring-1 ring-inset ring-line"
+                  }`}
+                >
+                  {c.day}
                 </span>
-                {!last && (
-                  <span className="ml-3 hidden flex-1 items-center md:flex">
-                    <span className="h-px flex-1 bg-line-strong" />
-                    <ArrowRight size={12} className="-ml-1 text-fg-muted" />
-                  </span>
-                )}
-              </div>
+              ),
+            )}
+          </div>
 
-              <p className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
-              <p className="mt-3 text-lg font-medium tracking-[-0.015em] text-fg">{f.step}</p>
-              <p className="mt-2 max-w-[30ch] text-sm leading-relaxed text-fg-secondary">{f.guard}</p>
-            </li>
-          );
-        })}
+          <dl className="mt-auto flex items-baseline justify-between gap-4 border-t border-line pt-3 text-[11px]">
+            <dt className="eyebrow text-fg-muted">Booked this month</dt>
+            <dd className="font-mono tabular-nums text-fg">7 held · 4 review</dd>
+          </dl>
+        </div>
+
+        {/* Ledger */}
+        <div className="flex flex-col rounded-md border border-line bg-bg p-4 sm:p-5 lg:col-span-2">
+          <div className="flex items-baseline justify-between">
+            <p className="text-sm font-medium text-fg">Payment ledger</p>
+            <p className="eyebrow text-fg-muted">Append-only</p>
+          </div>
+
+          <ul className="mt-4 space-y-0">
+            {ledger.map((row) => (
+              <li key={row.ref} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5 last:border-b-0">
+                <div className="min-w-0">
+                  <p className="truncate text-[13px] text-fg">{row.guest}</p>
+                  <p className="font-mono text-[10.5px] text-fg-muted">
+                    {row.date} · {row.ref}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[13px] tabular-nums text-fg">{row.amount}</p>
+                  <p className={`font-mono text-[10.5px] ${row.state === "Verified" ? "text-accent" : "text-warn"}`}>
+                    {row.state}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-auto flex items-baseline justify-between border-t border-line pt-3">
+            <p className="eyebrow text-fg-muted">Balanced</p>
+            <p className="text-sm tabular-nums text-fg">₱21,600</p>
+          </div>
+        </div>
+      </div>
+
+      {/* The workflow the two panels enforce. */}
+      <ol className="mt-4 grid gap-x-8 border-t border-line pt-5 md:grid-cols-4">
+        {flow.map((f, i) => (
+          <li key={f.step} className="relative flex gap-3 py-3 md:block md:py-0">
+            <span className="font-mono text-[10.5px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <p className="text-[13px] font-medium leading-snug text-fg md:mt-2">{f.step}</p>
+            <p className="mt-1 hidden text-[12px] leading-relaxed text-fg-muted md:block">{f.guard}</p>
+          </li>
+        ))}
       </ol>
-
-      <p className="mt-12 border-t border-line pt-5 text-sm text-fg-muted">
-        Screenshots will be added when the product opens to the public.
-      </p>
     </div>
   );
 }
@@ -103,10 +185,10 @@ export default function FeaturedProject({ project, index }: { project: Project; 
 
   return (
     <article className="group/feature" aria-labelledby={`feature-${project.slug}`}>
-      <div data-reveal>{hasPhones ? <PhoneStage project={project} /> : <FlowStage />}</div>
+      <div>{hasPhones ? <PhoneStage project={project} /> : <BookingStage />}</div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:sticky lg:top-28 lg:col-span-6 lg:self-start" data-reveal style={revealDelay(80)}>
+        <div className="lg:sticky lg:top-28 lg:col-span-6 lg:self-start">
           <div className="flex items-center gap-5">
             <span className="font-serif text-5xl leading-none text-fg-muted">{String(index + 1).padStart(2, "0")}</span>
             <StatusLabel status={project.status} />
@@ -117,9 +199,22 @@ export default function FeaturedProject({ project, index }: { project: Project; 
             </Link>
           </h3>
           <p className="mt-3 font-serif text-2xl italic text-fg-secondary">{project.tagline}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link href={href} className="group/cta inline-flex items-center gap-2 text-sm font-medium text-fg">
+              <span className="link-u">Read the case study</span>
+              <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
+            </Link>
+            {live && (
+              <a href={live.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-fg-secondary hover:text-fg">
+                <span className="link-u">{live.label}</span>
+                <ArrowUpRight size={14} />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
         </div>
 
-        <div className="lg:col-span-6" data-reveal style={revealDelay(140)}>
+        <div className="lg:col-span-6">
           <p className="text-lede text-fg-secondary">{project.overview.split(". ")[0]}.</p>
           <ul className="mt-8 border-t border-line">
             {project.highlights.map((h) => (
@@ -138,19 +233,6 @@ export default function FeaturedProject({ project, index }: { project: Project; 
             ))}
           </dl>
           <StackList items={project.stack.slice(0, 7)} label={`${project.name} technologies`} className="mt-8" />
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href={href} className="group/cta inline-flex items-center gap-2 text-sm font-medium text-fg">
-              <span className="link-u">Read the case study</span>
-              <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
-            </Link>
-            {live && (
-              <a href={live.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-fg-secondary hover:text-fg">
-                <span className="link-u">{live.label}</span>
-                <ArrowUpRight size={14} />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </div>
         </div>
       </div>
     </article>
