@@ -16,7 +16,7 @@ export default function WritingPage() {
     <Container className="py-16 sm:py-24">
       <header className="mb-14 max-w-2xl">
         <p className="font-mono text-xs text-fg-muted">
-          <span className="text-accent">05</span>
+          <span className="text-accent">06</span>
           <span className="mx-2 text-line-strong">/</span>$ ls ~/journal
         </p>
         <h1 className="text-h1 mt-4 text-fg">Engineering journal</h1>

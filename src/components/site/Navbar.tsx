@@ -85,7 +85,7 @@ export default function Navbar() {
               <Link
                 href={item.href}
                 aria-current={isActive(item.id) ? (item.kind === "route" ? "page" : "true") : undefined}
-                className={`relative py-2 text-[13px] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-out-expo)] ${
+                className={`relative py-2 text-[13px] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-out-expo)] before:absolute before:-inset-y-3 before:inset-x-0 before:content-[''] ${
                   isActive(item.id) ? "text-fg after:scale-x-100" : "text-fg-muted after:scale-x-0 hover:text-fg hover:after:scale-x-100"
                 }`}
               >

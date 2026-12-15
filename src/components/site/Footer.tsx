@@ -25,10 +25,13 @@ export default function Footer() {
           </div>
           <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
             <p className="eyebrow text-fg-muted">Site</p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-2">
               {navItems.map((n) => (
                 <li key={n.id}>
-                  <Link href={n.href} className="link-u text-fg-secondary hover:text-fg">
+                  <Link
+                    href={n.href}
+                    className="block py-3 text-fg-secondary transition-colors hover:text-fg hover:underline hover:underline-offset-4"
+                  >
                     {n.label}
                   </Link>
                 </li>
@@ -37,10 +40,15 @@ export default function Footer() {
           </nav>
           <div className="lg:col-span-3">
             <p className="eyebrow text-fg-muted">Elsewhere</p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-2">
               {external.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-u text-fg-secondary hover:text-fg">
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block py-3 text-fg-secondary transition-colors hover:text-fg hover:underline hover:underline-offset-4"
+                  >
                     {l.label}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
